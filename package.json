@@ -1,11 +1,11 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "type": "module",
   "engines": {
     "dsh": "^0.2.0"
   },
-  "description": "A floating study companion for the DSH Web GUI in three forms — chibi, youth and adult — who blinks, peers through a magnifier, writes with a quill, and stays on the desktop when the window is minimised.",
+  "description": "Three Claude forms (chibi, youth, adult) for the DSH web UI: each with its own blink, magnifier and quill poses, a reasoning level that can pick the form, and a desktop window that survives minimising.",
   "author": "JerryHui",
   "license": "MIT",
   "repository": {
@@ -48,7 +48,8 @@
     "docs/DETAIL.md",
     "screenshots.json",
     "icon.png",
-    "icon.svg"
+    "icon.svg",
+    "docs/screenshots/phone.png"
   ],
   "dsh": {
     "bundle": {
