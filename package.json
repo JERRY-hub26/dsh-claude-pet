@@ -45,7 +45,7 @@
     "assets/adult-work.png",
     "cordis.patch.yml",
     "locale/*.json",
-    "docs",
+    "docs/DETAIL.md",
     "screenshots.json",
     "icon.png",
     "icon.svg"
