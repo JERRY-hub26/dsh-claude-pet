@@ -1,11 +1,11 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "type": "module",
   "engines": {
     "dsh": "^0.2.0"
   },
-  "description": "A floating chibi study companion in the DSH Web GUI who blinks, watches you think, takes notes while the agent works, and stays on the desktop when the window is minimised.",
+  "description": "A floating study companion for the DSH Web GUI in three forms — chibi, youth and adult — who blinks, peers through a magnifier, writes with a quill, and stays on the desktop when the window is minimised.",
   "author": "JerryHui",
   "license": "MIT",
   "repository": {
@@ -37,6 +37,12 @@
     "assets/idle-sheet.png",
     "assets/think.png",
     "assets/work.png",
+    "assets/youth-idle-sheet.png",
+    "assets/youth-think.png",
+    "assets/youth-work.png",
+    "assets/adult-idle-sheet.png",
+    "assets/adult-think.png",
+    "assets/adult-work.png",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",

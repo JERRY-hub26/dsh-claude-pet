@@ -21,7 +21,17 @@
     lang: 'zh',
     name: '',
     size: 100,
+    skin: 'q',
     visible: false,
+  }
+
+  // Each form is drawn at the same width and as tall as its art is. The sheets
+  // are one-row strips; a form that has no prop art keeps her idle strip, so a
+  // missing drawing never leaves a hole.
+  const FORMS = {
+    q: { idle: 'idle-sheet.png', idleFrames: 2, think: 'think.png', work: 'work.png', aspect: 134 / 120 },
+    youth: { idle: 'youth-idle-sheet.png', idleFrames: 2, think: 'youth-think.png', work: 'youth-work.png', aspect: 551 / 360 },
+    adult: { idle: 'adult-idle-sheet.png', idleFrames: 2, think: 'adult-think.png', work: 'adult-work.png', aspect: 521 / 360 },
   }
 
   let bubbleTimer = 0
@@ -39,11 +49,28 @@
   // ---------------------------------------------------------------------
 
   function applySize() {
+    const form = FORMS[state.skin] || FORMS.q
     const scale = Math.min(2, Math.max(0.6, (Number(state.size) || 100) / 100))
     const width = Math.round(120 * scale)
-    const height = Math.round(134 * scale)
+    const height = Math.round(width * form.aspect)
     document.documentElement.style.setProperty('--w', width + 'px')
     document.documentElement.style.setProperty('--h', height + 'px')
+  }
+
+  function applySkin(skin) {
+    const next = Object.prototype.hasOwnProperty.call(FORMS, skin) ? skin : 'q'
+    const form = FORMS[next]
+    const url = (file) => "url('../../assets/" + file + "')"
+    figure.style.setProperty('--dsp-idle', url(form.idle))
+    figure.style.setProperty('--dsp-idle-frames', String(form.idleFrames))
+    figure.style.setProperty('--dsp-think', url(form.think || form.idle))
+    figure.style.setProperty('--dsp-think-frames', String(form.think ? 1 : form.idleFrames))
+    figure.style.setProperty('--dsp-work', url(form.work || form.idle))
+    figure.style.setProperty('--dsp-work-frames', String(form.work ? 1 : form.idleFrames))
+    if (next !== state.skin) {
+      state.skin = next
+      applySize()
+    }
   }
 
   // ---------------------------------------------------------------------
@@ -293,6 +320,7 @@
     state.lang = remote.lang === 'en' ? 'en' : 'zh'
     state.name = typeof remote.name === 'string' ? remote.name : ''
     pet.title = state.name
+    if (typeof remote.skin === 'string' && remote.skin !== state.skin) applySkin(remote.skin)
     const mode = remote.mode === 'thinking' || remote.mode === 'working' ? remote.mode : 'idle'
     if (figure.dataset.mode !== mode) figure.dataset.mode = mode
     if (typeof remote.size === 'number' && remote.size !== state.size) {

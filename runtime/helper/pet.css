@@ -90,19 +90,19 @@ body {
 }
 
 #pet .figure[data-mode='idle'] {
-  background-image: url('../../assets/idle-sheet.png');
-  background-size: calc(var(--w) * 2) var(--h);
+  background-image: var(--dsp-idle, url('../../assets/idle-sheet.png'));
+  background-size: calc(var(--w) * var(--dsp-idle-frames, 2)) var(--h);
   animation: pet-blink 9.2s step-end infinite;
 }
 
 #pet .figure[data-mode='thinking'] {
-  background-image: url('../../assets/think.png');
-  background-size: var(--w) var(--h);
+  background-image: var(--dsp-think, url('../../assets/think.png'));
+  background-size: calc(var(--w) * var(--dsp-think-frames, 1)) var(--h);
 }
 
 #pet .figure[data-mode='working'] {
-  background-image: url('../../assets/work.png');
-  background-size: var(--w) var(--h);
+  background-image: var(--dsp-work, url('../../assets/work.png'));
+  background-size: calc(var(--w) * var(--dsp-work-frames, 1)) var(--h);
 }
 
 #pet .figure.is-poked {

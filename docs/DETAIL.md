@@ -178,6 +178,46 @@ so the size slider is a pure style change: nothing has to be re-measured, and
 the blinking frame offset (`calc(var(--dsh-cp-w) * -1)`) stays correct at any
 scale.
 
+## Three forms
+
+`SKINS` in `lib/client.js` maps a form id to its sprites and its aspect
+ratio. Every form is drawn at the same *width* — the chibi is nearly square,
+the grown-up forms are tall — so their boxes are as tall as the drawing is,
+and the pet simply grows upward from whatever corner she is docked to. A form
+without `thinking` / `working` art keeps her idle drawing in those poses
+instead of going transparent, so a missing prop is a quiet degradation rather
+than a hole.
+
+Assets per form: `q` uses the original `idle-sheet.png` / `think.png` /
+`work.png`; `youth` and `adult` use `<form>-idle-sheet.png` (two frames,
+open then closed) plus `<form>-think.png` / `<form>-work.png`. Each sheet is
+a one-row, two-column strip exactly like the chibi's — so the aspect ratio in
+`SKINS` is **per frame** (`551 / 360`, not `551 / 720`), because the two
+frames are drawn side by side and `background-size` multiplies the box by two.
+
+The youth and adult sheets were drawn from the character sheet with the same
+character, then cut out, normalised to one frame size and bottom-aligned, so a
+pose swap does not make her jump. Every form carries all three poses; the
+`thinking` / `working` fallback to the idle drawing only exists for a form
+whose prop art has not arrived yet.
+
+The desktop window follows the same choice: `/report` carries the form id,
+the host keeps it in its snapshot, and the helper swaps three CSS variables
+(`--dsp-idle` / `--dsp-think` / `--dsp-work` plus a frame count) so the
+mini-window draws the same drawing as the in-app pet.
+
+## Reasoning levels drive the form
+
+`ctx.modelDirectories.directoryFor(sessionId)` exposes the host's model
+catalog, including `model.reasoning.efforts` and the selection's current
+`reasoningEffort`. The settings page lists one row per level *the current
+model actually reports*, so a provider with its own ladder needs no special
+case and a model without reasoning shows a short explanation instead of empty
+rows. Each row maps a level to a form; an unmapped level falls back to the
+form picked by hand. The whole card only appears once the "follow the
+reasoning level" switch is on, so it never adds noise for people who do not
+want it.
+
 ## Touch and narrow screens
 
 The web UI is not desktop-only, so nothing here may assume a mouse. Four small
