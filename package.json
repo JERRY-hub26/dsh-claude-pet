@@ -1,6 +1,6 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "type": "module",
   "engines": {
     "dsh": "^0.2.0"
