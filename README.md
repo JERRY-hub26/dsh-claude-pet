@@ -4,6 +4,8 @@
 
 A small companion for the DeepSeek Harness web UI. She blinks, holds a book, lifts a magnifier while you think, writes with a quill while the agent works — and can stay on your desktop after the window is minimised.
 
+![同一个她，三种样子，三套完整动作](docs/screenshots/cover.png)
+
 ![三个形象、三套动作，会眨眼、会换姿势](docs/pet-demo.gif)
 
 ---
