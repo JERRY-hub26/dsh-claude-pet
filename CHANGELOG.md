@@ -2,6 +2,11 @@
 
 只记用户看得见的变化。每个版本都在 GitHub Releases 有完整说明：<https://github.com/JERRY-hub26/dsh-claude-pet/releases>
 
+## 0.3.3
+
+- 市场与 README 的截图全部换成成年版：封面、三形象总览、桌面浮窗、右键菜单、设置页。
+- 设置页截图换成本机实拍的那一版（形象三选一、开关已修好）。
+
 ## 0.3.2
 
 - 补上这份更新记录，README 末尾加了入口。
