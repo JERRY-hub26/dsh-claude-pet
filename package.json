@@ -1,9 +1,9 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "type": "module",
   "engines": {
-    "dsh": "^0.2.0"
+    "dsh": ">=0.2.0 <0.5.0"
   },
   "description": "Three Claude forms (chibi, youth, adult) for the DSH web UI: each with its own blink, magnifier and quill poses, a reasoning level that can pick the form, and a desktop window that survives minimising.",
   "author": "JerryHui",

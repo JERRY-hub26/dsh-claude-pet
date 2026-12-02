@@ -258,13 +258,18 @@ advertised, and the delegation itself observed when a connection service is
 present.
 ## Declared host range
 
-`package.json` carries `engines.dsh: "^0.2.0"`. The Host reads that range with
-`semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so the
-nightly channel (`0.2.2-rc.1` and later `0.2.x` prereleases) counts as inside
-the range, and `0.3.0` counts as outside it. The plugin is defensive about
-missing services rather than about versions: every optional service is read
-through `ctx.get(name, false)`, so a Host that lacks `connection`,
-`deepseekAccount` or `agentDefaultModel` degrades instead of throwing.
+`package.json` carries `engines.dsh: ">=0.2.0 <0.5.0"`. The Host reads that
+range with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`,
+so the nightly channel (`0.2.2-rc.1`, `0.3.0-alpha.1`, …) counts as inside the
+range and `0.5.0` counts as outside it. 0.2.2 is the version the whole feature
+set was verified against (three forms, desktop window, balance, settings page);
+0.3.x/0.4.x are declared because the plugin only speaks the documented client
+services (`slots`, `settings`, `locale`, `timer`, `sessions`,
+`modelDirectories`) and the two host services (`webServer`, `connection`). The
+plugin is defensive about missing services rather than about versions: optional
+services are read through `ctx.get(name, false)`, so a Host that lacks
+`connection`, `deepseekAccount` or `agentDefaultModel` degrades instead of
+throwing.
 
 The market card's "host requirement" line is not read from this repository. The
 list builds its index from the npm registry record of the published version:
