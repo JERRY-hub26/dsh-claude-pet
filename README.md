@@ -172,6 +172,10 @@ docs/DETAIL.md     设计与实现细节
 - 宿主侧只用 Node 内置模块（`node:http`、`node:crypto`、`node:child_process`、`node:path`、`node:fs`）。
 - 改动 `lib/client.js` 会即时换 rev；改动 `package.json` 或 `lib/index.js` 需要重启宿主。
 
+## 更新记录
+
+每个版本的改动见 [CHANGELOG.md](CHANGELOG.md)；完整说明在 [Releases](https://github.com/JERRY-hub26/dsh-claude-pet/releases)。
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
