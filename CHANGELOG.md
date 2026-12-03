@@ -2,6 +2,11 @@
 
 只记用户看得见的变化。每个版本都在 GitHub Releases 有完整说明：<https://github.com/JERRY-hub26/dsh-claude-pet/releases>
 
+## 0.3.5
+
+- README 补了一段说明：插件市场会给「读凭据 + 联网」的插件加提示，这里写清只有「查看余额」那一次会读 `DEEPSEEK_API_KEY`，也只有余额查询和首次下载 Electron 会联网。
+- 新增 `RELEASING.md`：发版清单，含版本号、自检、tag/Release、npm 发布、镜像同步、验证与常见故障。
+
 ## 0.3.4
 
 - 宿主要求从「只认 0.2.x」放宽到 0.2.0 以上、0.5.0 以下（含夜间版），0.3.x / 0.4.x 的用户也能直接装。

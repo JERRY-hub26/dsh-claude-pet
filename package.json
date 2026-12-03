@@ -1,6 +1,6 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "type": "module",
   "engines": {
     "dsh": ">=0.2.0 <0.5.0"
@@ -52,7 +52,8 @@
     "docs/screenshots/phone.png",
     "docs/screenshots/cover.png",
     "docs/screenshots/forms.png",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "RELEASING.md"
   ],
   "dsh": {
     "bundle": {
