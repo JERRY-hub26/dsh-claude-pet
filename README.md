@@ -102,7 +102,7 @@ git clone https://github.com/JERRY-hub26/dsh-claude-pet.git
 
 ## 兼容的 DSH 版本
 
-插件在 `package.json` 里声明了 `engines.dsh: ">=0.2.0 <0.5.0"` —— 也就是 **DSH 0.2.x、0.3.x、0.4.x**，夜间版（例如 `0.2.2-rc.1`、`0.3.0-alpha.1`）同样在范围内。
+插件在 `package.json` 里声明了 `engines.dsh: ">=0.2.0"` —— **DSH 0.2.0 及以上都可以安装**，没有上限；夜间版（例如 `0.2.2-rc.1`、`0.3.0-alpha.1`）同样在范围内。
 
 - **完整验证过的是 0.2.2**（桌面版）：三种形象、桌面浮窗、余额查询、设置页都是在这个版本上跑通的。
 - 0.3.x / 0.4.x 只用 DSH 的公开服务（`slots`、`settings`、`locale`、`timer`、`sessions`、`modelDirectories`、`webServer`、`connection`），并对缺服务做了降级：读不到 `connection`、`deepseekAccount`、`agentDefaultModel` 时功能会少一块，但不会报错。如果某个版本改了服务名，我会尽快修一版。
