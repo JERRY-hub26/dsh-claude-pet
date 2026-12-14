@@ -1,8 +1,8 @@
 # dsh-claude-pet
 
-给 DeepSeek Harness 的网页界面加一只小宠物：**Q 版、青年版、成年版三个形象可选，每个都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）；还能让**推理强度决定出现哪一只**。把主窗口最小化之后，她还能留在桌面上。
+给 DeepSeek Harness 的网页界面加一只小宠物：**可自定义不同推理强度对应的人物形象**——调高推理强度，她就换成更成熟的形态。Q 版、青年版、成年版三种 Claude 形象，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；右键只有碎碎念、查看余额两项。
 
-A small companion for the DeepSeek Harness web UI. She blinks, holds a book, lifts a magnifier while you think, writes with a quill while the agent works — and can stay on your desktop after the window is minimised.
+Assign a different Claude form to each reasoning effort level - raise the effort and she grows up. Three Claude forms (chibi, youth, adult), each with a full pose set: blinking, a magnifier while thinking, a quill while writing. She stays on your desktop after the window is minimised; the right-click menu holds exactly two items: chatter and a balance check.
 
 ![同一个她，三种样子，三套完整动作](docs/screenshots/cover.png)
 
@@ -22,7 +22,6 @@ A small companion for the DeepSeek Harness web UI. She blinks, holds a book, lif
 - **设置侧边栏里的独立页**：她不只是一个小挂件 —— 打开「设置」，侧边栏里会和「通用」「外观」这些并列多出一项 **Claude 宠物**。页面顶部是她此刻的样子（当前形象、宽高、在哪个窗口、说一句 / 先藏起来），下面按「形象 / 位置 / 行为」分组，全部是滑杆、开关、三选一这类图形控件，不需要手改任何配置文件。推理强度那套玩法收在默认折叠的「高级选项」里，不碰它就不会出现在视野里。
 - **桌面浮窗**：主窗口最小化/隐藏时，桌面上单独显示一只宠物，可拖动、可右键、位置会记住；恢复窗口后自动收起。
 - **手机上也能用**：长按 0.55 秒出菜单（不用右键），设置页在窄屏改成上下两行的排法、滑杆占满整行，所有可点元素放大到 44px，名字输入框 16px 字号（iOS 聚焦不缩放），底部避开主页横条。
-- **不需要模型**：不接入任何聊天模型、不需要 API Key；台词与行为都是本地写死的。全插件只有两处会碰网络：第一次用到桌面浮窗时下载一次 Electron（可关闭，见下），以及你主动点「查看余额」时查一次余额接口。
 
 ![设置页：顶部是她现在的样子，下面是形象、位置、行为三组，高级玩法收起](docs/screenshots/settings-page.png)
 
