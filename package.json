@@ -1,6 +1,6 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "type": "module",
   "engines": {
     "dsh": ">=0.2.0"
@@ -23,7 +23,7 @@
     "./client": "./lib/client.js",
     "./assets/*": "./assets/*",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.png"
   },
   "files": [
     "lib/index.js",
