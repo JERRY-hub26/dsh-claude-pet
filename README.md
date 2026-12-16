@@ -188,6 +188,13 @@ docs/DETAIL.md     设计与实现细节
 
 每个版本的改动见 [CHANGELOG.md](CHANGELOG.md)；完整说明在 [Releases](https://github.com/JERRY-hub26/dsh-claude-pet/releases)。
 
+## 素材与版权说明
+
+- 本仓库的**代码**采用 MIT 许可，见 [LICENSE](LICENSE)。
+- 插件使用的人物形象及截图等美术素材来自网络，原作者不详；相关权利归原作者所有。这些素材**不在 MIT 许可范围内**。
+- 本插件仅用于学习与个人使用，不用于商业用途。若您是原作者或权利人，不希望相关素材被使用，请通过 [Issues](https://github.com/JERRY-hub26/dsh-claude-pet/issues) 联系，我会在看到后尽快删除或替换。
+- 如需将本插件用于商业场景，请先自行确认所用素材的授权。
+
 ## License
 
-MIT，见 [LICENSE](LICENSE)。
+代码：MIT，见 [LICENSE](LICENSE)。人物形象与美术素材不在 MIT 许可范围内（见上方「素材与版权说明」）。

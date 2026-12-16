@@ -276,3 +276,12 @@ list builds its index from the npm registry record of the published version:
 `scripts/probe-npm.mjs` requires the registry manifest's `repository` to point
 back at this repo, then copies `engines.dsh` from `latest`. Publishing is
 therefore what turns "not declared" into a range on the card.
+
+## Artwork notice
+
+The character artwork in `assets/` (and the derived icons/screenshots under
+`docs/`) was collected from the internet; the original authors are unknown and
+all rights belong to them. These files are NOT covered by the MIT license that
+applies to the source code. If you are a rights holder and want the material
+removed or replaced, open an issue at
+https://github.com/JERRY-hub26/dsh-claude-pet/issues
