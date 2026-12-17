@@ -1,8 +1,12 @@
 # dsh-claude-pet
 
-给 DeepSeek Harness 的网页界面加一只小宠物：**可自定义不同推理强度对应的人物形象**——调高推理强度，她就换成更成熟的形态。Q 版、青年版、成年版三种 Claude 形象，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；右键只有碎碎念、查看余额两项。
+[![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-Assign a different Claude form to each reasoning effort level - raise the effort and she grows up. Three Claude forms (chibi, youth, adult), each with a full pose set: blinking, a magnifier while thinking, a quill while writing. She stays on your desktop after the window is minimised; the right-click menu holds exactly two items: chatter and a balance check.
+给 DeepSeek Harness 的网页界面加一只小宠物：**可自定义不同推理强度对应的人物形象**（可选，默认关闭）——Q 版、青年版、成年版三种 Claude 形象，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；右键只有碎碎念、查看余额两项；不需要模型，不需要 API Key，纯客户端。
+
+Map each reasoning effort to a Claude form (optional, off by default): Q版 chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier, quill. Stays on your desktop after minimising; right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.
+
+> 安装：`dsh plugin add dsh-claude-pet`（或 `dsh plugin --profile desktop add github:JERRY-hub26/dsh-claude-pet`）→ 重启 DSH。
 
 ![同一个她，三种样子，三套完整动作](docs/screenshots/cover.png)
 

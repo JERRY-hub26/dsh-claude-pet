@@ -1,11 +1,11 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "type": "module",
   "engines": {
     "dsh": ">=0.2.0"
   },
-  "description": "Assign a different Claude form to each reasoning effort level - raise the effort and she grows up. Three forms (chibi, youth, adult), each with a full pose set: blink, magnifier while thinking, quill while writing. Stays on your desktop after the window is minimised; the right-click menu holds chatter and a balance check. Fully graphical, touch-friendly settings.",
+  "description": "Map each reasoning effort to a Claude form (optional, off by default): Q版 chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier, quill. Stays on your desktop after minimising; right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.",
   "author": "JerryHui",
   "license": "MIT",
   "repository": {
@@ -14,8 +14,12 @@
   },
   "keywords": [
     "dsh-plugin",
+    "deepseek-harness",
     "desktop-pet",
-    "companion"
+    "claude",
+    "chibi",
+    "companion",
+    "ui"
   ],
   "main": "./lib/index.js",
   "exports": {
