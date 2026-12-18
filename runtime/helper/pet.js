@@ -22,6 +22,7 @@
     name: '',
     size: 100,
     skin: 'q',
+    glass: 65,
     visible: false,
   }
 
@@ -55,6 +56,23 @@
     const height = Math.round(width * form.aspect)
     document.documentElement.style.setProperty('--w', width + 'px')
     document.documentElement.style.setProperty('--h', height + 'px')
+  }
+
+  let glassApplied = false
+
+  function applyGlass(value) {
+    const next = Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : state.glass
+    if (glassApplied && next === state.glass) return
+    state.glass = next
+    glassApplied = true
+    const g = next / 100
+    const root = document.documentElement.style
+    root.setProperty('--dsh-cp-glass', g.toFixed(2))
+    root.setProperty('--dsh-cp-glass-blur', (g * 18).toFixed(1) + 'px')
+    root.setProperty('--dsh-cp-glass-sat', Math.round(100 + g * 70) + '%')
+    root.setProperty('--dsh-claude-pet-bubble-bg', 'rgba(252, 251, 248, ' + (0.94 - g * 0.22).toFixed(2) + ')')
+    root.setProperty('--dsh-cp-bubble-blur', (g * 16).toFixed(1) + 'px')
+    root.setProperty('--dsh-cp-bubble-sat', Math.round(100 + g * 55) + '%')
   }
 
   function applySkin(skin) {
@@ -321,6 +339,7 @@
     state.name = typeof remote.name === 'string' ? remote.name : ''
     pet.title = state.name
     if (typeof remote.skin === 'string' && remote.skin !== state.skin) applySkin(remote.skin)
+    if (Number.isFinite(remote.glass)) applyGlass(remote.glass)
     const mode = remote.mode === 'thinking' || remote.mode === 'working' ? remote.mode : 'idle'
     if (figure.dataset.mode !== mode) figure.dataset.mode = mode
     if (typeof remote.size === 'number' && remote.size !== state.size) {
@@ -343,6 +362,7 @@
   }
 
   applySize()
+  applyGlass(state.glass)
   window.desktopPet.onMessage(onMessage)
   // The host answers with the current state, so a window that starts after the
   // DSH window is already minimised does not have to wait for a change event.
