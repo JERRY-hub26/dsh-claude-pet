@@ -2,9 +2,9 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-给 DeepSeek Harness 的网页界面加一只小宠物：**可自定义不同推理强度对应的人物形象**（可选，默认关闭）——Q 版、青年版、成年版三种 Claude 形象，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；右键只有碎碎念、查看余额两项；不需要模型，不需要 API Key，纯客户端。
+给 DeepSeek Harness 的网页界面加一只小宠物：**可自定义不同推理强度对应的人物形象**（可选，默认关闭）——Q 版、青年版、成年版三种 Claude 形象，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。设置页和碎碎念气泡都带**可调强度的液体玻璃效果**（0–100，0 关闭）；把主窗口最小化之后，她还能留在桌面上；右键只有碎碎念、查看余额两项；不需要模型，不需要 API Key，纯客户端。
 
-Map each reasoning effort to a Claude form (optional, off by default): Q版 chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier, quill. Stays on your desktop after minimising; right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.
+Map each reasoning effort to a Claude form (optional, off by default): Q版 chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier, quill. The settings page and chatter bubbles share a liquid-glass finish with a 0–100 intensity slider. Stays on your desktop after minimising; right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.
 
 > 安装：`dsh plugin add dsh-claude-pet`（或 `dsh plugin --profile desktop add github:JERRY-hub26/dsh-claude-pet`）→ 重启 DSH。
 
@@ -28,7 +28,9 @@ Map each reasoning effort to a Claude form (optional, off by default): Q版 chib
 - **桌面浮窗**：主窗口最小化/隐藏时，桌面上单独显示一只宠物，可拖动、可右键、位置会记住；恢复窗口后自动收起。
 - **手机上也能用**：长按 0.55 秒出菜单（不用右键），设置页在窄屏改成上下两行的排法、滑杆占满整行，所有可点元素放大到 44px，名字输入框 16px 字号（iOS 聚焦不缩放），底部避开主页横条。
 
-![设置页：顶部是她现在的样子，下面是形象、位置、行为三组，高级玩法收起](docs/screenshots/settings-page.png)
+![设置页（液体玻璃）：顶部是她现在的样子，下面是形象、位置、行为三组，外观里有玻璃效果强度滑杆](docs/screenshots/settings-page.png)
+
+![液体玻璃气泡：强度 0 / 35 / 65 / 100，气泡后面的文字被真实磨砂晕开](docs/screenshots/bubble-glass.png)
 
 ![她在桌面上说话](docs/screenshots/desktop-greeting.png)
 
@@ -110,7 +112,7 @@ git clone https://github.com/JERRY-hub26/dsh-claude-pet.git
 插件在 `package.json` 里声明了 `engines.dsh: ">=0.2.0"` —— **DSH 0.2.0 及以上都可以安装**，没有上限；夜间版（例如 `0.2.2-rc.1`、`0.3.0-alpha.1`）同样在范围内。
 
 - **完整验证过的是 0.2.2**（桌面版）：三种形象、桌面浮窗、余额查询、设置页都是在这个版本上跑通的。
-- 0.3.x / 0.4.x 只用 DSH 的公开服务（`slots`、`settings`、`locale`、`timer`、`sessions`、`modelDirectories`、`webServer`、`connection`），并对缺服务做了降级：读不到 `connection`、`deepseekAccount`、`agentDefaultModel` 时功能会少一块，但不会报错。如果某个版本改了服务名，我会尽快修一版。
+- 0.3.x / 0.4.x / 0.5.0 只用 DSH 的公开服务（`slots`、`settings`、`locale`、`timer`、`sessions`、`modelDirectories`、`webServer`、`connection`），并对缺服务做了降级：读不到 `connection`、`deepseekAccount`、`agentDefaultModel` 时功能会少一块，但不会报错。如果某个版本改了服务名，我会尽快修一版。
 - 0.2.0 之前的版本没有验证过，不在声明范围内。
 
 DSH 会按这个范围判断能不能装；装完想确认自己跑的是哪一版：看设置里的「关于」，或者会话启动信息里的版本号。
