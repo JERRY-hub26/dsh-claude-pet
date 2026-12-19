@@ -40,6 +40,10 @@ body {
   width: var(--w);
   height: var(--h);
   transform: translateX(-50%);
+  cursor: default;
+}
+
+#pet[data-over-pet="true"] {
   cursor: grab;
 }
 

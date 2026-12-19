@@ -35,6 +35,83 @@
     adult: { idle: 'adult-idle-sheet.png', idleFrames: 2, think: 'adult-think.png', work: 'adult-work.png', aspect: 521 / 360 },
   }
 
+  // Alpha hit testing: the pet's box is rectangular, but the drawing inside it
+  // has transparent margins. Only show the grab cursor over actual sprite
+  // pixels, and let the rest of the transparent window stay click-through.
+  const hitMasks = new Map()
+  const HIT_ALPHA = 24
+
+  function loadHitMask(file, frames) {
+    const key = file + '|' + frames
+    const cached = hitMasks.get(key)
+    if (cached) return cached
+    const entry = { state: 'loading', alpha: null, width: 0, height: 0 }
+    hitMasks.set(key, entry)
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => {
+      try {
+        const frameW = Math.max(1, Math.floor(img.naturalWidth / frames))
+        const frameH = Math.max(1, img.naturalHeight)
+        const canvas = document.createElement('canvas')
+        canvas.width = frameW
+        canvas.height = frameH
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })
+        if (ctx === null) {
+          entry.state = 'error'
+          return
+        }
+        ctx.drawImage(img, 0, 0, frameW, frameH, 0, 0, frameW, frameH)
+        const pixels = ctx.getImageData(0, 0, frameW, frameH).data
+        const alpha = new Uint8Array(frameW * frameH)
+        for (let i = 0, p = 3; i < alpha.length; i++, p += 4) alpha[i] = pixels[p]
+        entry.alpha = alpha
+        entry.width = frameW
+        entry.height = frameH
+        entry.state = 'ready'
+      } catch {
+        entry.state = 'error'
+      }
+    }
+    img.onerror = () => {
+      entry.state = 'error'
+    }
+    img.src = '../../assets/' + file
+    return entry
+  }
+
+  function warmHitMasks(form) {
+    loadHitMask(form.idle, 2)
+    loadHitMask(form.think || form.idle, 1)
+    loadHitMask(form.work || form.idle, 1)
+  }
+
+  function overFigure(x, y) {
+    const rect = pet.getBoundingClientRect()
+    if (x < rect.left || y < rect.top || x >= rect.right || y >= rect.bottom) return false
+    const form = FORMS[state.skin] || FORMS.q
+    const mode = figure.dataset.mode === 'thinking' || figure.dataset.mode === 'working'
+      ? figure.dataset.mode
+      : 'idle'
+    const file = mode === 'thinking'
+      ? (form.think || form.idle)
+      : mode === 'working'
+        ? (form.work || form.idle)
+        : form.idle
+    const frames = mode === 'idle' ? 2 : 1
+    const mask = loadHitMask(file, frames)
+    if (mask.state !== 'ready' || mask.alpha === null) return true
+    const px = Math.min(
+      mask.width - 1,
+      Math.max(0, Math.floor(((x - rect.left) / rect.width) * mask.width)),
+    )
+    const py = Math.min(
+      mask.height - 1,
+      Math.max(0, Math.floor(((y - rect.top) / rect.height) * mask.height)),
+    )
+    return mask.alpha[py * mask.width + px] > HIT_ALPHA
+  }
+
   let bubbleTimer = 0
   let chatterTimer = 0
   let pokeTimer = 0
@@ -85,6 +162,7 @@
     figure.style.setProperty('--dsp-think-frames', String(form.think ? 1 : form.idleFrames))
     figure.style.setProperty('--dsp-work', url(form.work || form.idle))
     figure.style.setProperty('--dsp-work-frames', String(form.work ? 1 : form.idleFrames))
+    warmHitMasks(form)
     if (next !== state.skin) {
       state.skin = next
       applySize()
@@ -137,19 +215,24 @@
   // ---------------------------------------------------------------------
 
   function overControls(x, y) {
-    if (menuOpen) return true
     const element = document.elementFromPoint(x, y)
     if (element === null) return false
-    return element.closest('#pet, #bubble, #menu') !== null
+    if (menuOpen || element.closest('#bubble, #menu') !== null) return true
+    if (element.closest('#pet') !== null) return overFigure(x, y)
+    return false
   }
 
   window.addEventListener('mousemove', (event) => {
     if (drag !== null) return
+    pet.dataset.overPet = overFigure(event.clientX, event.clientY) ? 'true' : 'false'
     window.desktopPet.interactive(overControls(event.clientX, event.clientY))
   })
 
   window.addEventListener('mouseleave', () => {
-    if (drag === null) window.desktopPet.interactive(false)
+    if (drag === null) {
+      pet.dataset.overPet = 'false'
+      window.desktopPet.interactive(false)
+    }
   })
 
   // ---------------------------------------------------------------------
@@ -158,6 +241,7 @@
 
   pet.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return
+    if (!overFigure(event.clientX, event.clientY)) return
     event.preventDefault()
     closeMenu()
     pet.setPointerCapture(event.pointerId)
@@ -181,6 +265,7 @@
     const moved = drag.moved
     drag = null
     pet.classList.remove('is-dragging')
+    pet.dataset.overPet = overFigure(event.clientX, event.clientY) ? 'true' : 'false'
     if (pet.hasPointerCapture(event.pointerId)) pet.releasePointerCapture(event.pointerId)
     if (moved) {
       window.desktopPet.dragEnd()
@@ -361,6 +446,7 @@
     }
   }
 
+  warmHitMasks(FORMS[state.skin] || FORMS.q)
   applySize()
   applyGlass(state.glass)
   window.desktopPet.onMessage(onMessage)
