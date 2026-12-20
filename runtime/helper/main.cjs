@@ -27,6 +27,16 @@ const WINDOW_W = 400
 const WINDOW_H = 460
 const PET_BOTTOM = 96
 
+// Smooth pointer following, mirroring the in-page pet: an over-damped spring
+// lets the window trail a fast cursor a little, and a released window keeps
+// its residual velocity long enough to glide to a stop.
+const DRAG_FRAME_MS = 16
+const DRAG_SPRING_K = 200
+const DRAG_SPRING_C = 30
+const DRAG_INERTIA_FRICTION = 5.5
+const DRAG_INERTIA_MIN = 24
+const DRAG_MAX_DT = 1 / 30
+
 /** How often the window looks for a change, and how long a request may hang. */
 const POLL_MS = 400
 const REQUEST_TIMEOUT_MS = 4000
@@ -52,6 +62,7 @@ app.setName('dsh-claude-pet')
 let win = null
 let interactive = false
 let drag = null
+let dragTimer = null
 let quitting = false
 
 // ---------------------------------------------------------------------------
@@ -165,7 +176,7 @@ function savePosition(bounds) {
 }
 
 /** Keeps at least part of the window on a real monitor after a drag. */
-function clampToDisplays(x, y) {
+function clampToDisplaysRaw(x, y) {
   const displays = screen.getAllDisplays()
   const fits = displays.some((display) => {
     const area = display.workArea
@@ -176,11 +187,65 @@ function clampToDisplays(x, y) {
       y < area.y + area.height - 24
     )
   })
-  if (fits) return { x: Math.round(x), y: Math.round(y) }
+  if (fits) return { x, y }
   const { workArea } = screen.getPrimaryDisplay()
   return {
-    x: Math.round(Math.min(Math.max(x, workArea.x), workArea.x + workArea.width - WINDOW_W)),
-    y: Math.round(Math.min(Math.max(y, workArea.y), workArea.y + workArea.height - WINDOW_H)),
+    x: Math.min(Math.max(x, workArea.x), workArea.x + workArea.width - WINDOW_W),
+    y: Math.min(Math.max(y, workArea.y), workArea.y + workArea.height - WINDOW_H),
+  }
+}
+
+function clampToDisplays(x, y) {
+  const point = clampToDisplaysRaw(x, y)
+  return { x: Math.round(point.x), y: Math.round(point.y) }
+}
+
+function stopDragFrame() {
+  if (dragTimer !== null) {
+    clearTimeout(dragTimer)
+    dragTimer = null
+  }
+}
+
+function dragTick() {
+  dragTimer = null
+  if (win === null || win.isDestroyed() || drag === null) return
+  const now = Date.now()
+  const dt = Math.min((now - drag.lastTime) / 1000, DRAG_MAX_DT)
+  drag.lastTime = now
+  if (drag.moved) {
+    if (drag.released) {
+      const decay = Math.exp(-DRAG_INERTIA_FRICTION * dt)
+      drag.vx *= decay
+      drag.vy *= decay
+      drag.x += drag.vx * dt
+      drag.y += drag.vy * dt
+    } else {
+      drag.vx += ((drag.targetX - drag.x) * DRAG_SPRING_K - drag.vx * DRAG_SPRING_C) * dt
+      drag.vy += ((drag.targetY - drag.y) * DRAG_SPRING_K - drag.vy * DRAG_SPRING_C) * dt
+      drag.x += drag.vx * dt
+      drag.y += drag.vy * dt
+    }
+    drag.ticked = true
+    const point = clampToDisplaysRaw(drag.x, drag.y)
+    if (Math.abs(point.x - drag.x) > 0.01) drag.vx = 0
+    if (Math.abs(point.y - drag.y) > 0.01) drag.vy = 0
+    drag.x = point.x
+    drag.y = point.y
+    win.setPosition(Math.round(point.x), Math.round(point.y))
+  }
+  if (drag.released && Math.hypot(drag.vx, drag.vy) < DRAG_INERTIA_MIN) {
+    drag = null
+    savePosition(win.getBounds())
+    return
+  }
+  if (drag !== null) dragTimer = setTimeout(dragTick, DRAG_FRAME_MS)
+}
+
+function ensureDragFrame() {
+  if (dragTimer === null && drag !== null) {
+    drag.lastTime = Date.now()
+    dragTimer = setTimeout(dragTick, DRAG_FRAME_MS)
   }
 }
 
@@ -256,6 +321,8 @@ function createWindow() {
   })
 
   win.on('closed', () => {
+    stopDragFrame()
+    drag = null
     win = null
   })
 
@@ -279,23 +346,56 @@ ipcMain.on('pet:interactive', (_event, next) => {
 
 ipcMain.on('pet:drag-start', () => {
   if (win === null || win.isDestroyed()) return
-  drag = { cursor: screen.getCursorScreenPoint(), bounds: win.getBounds() }
+  stopDragFrame()
+  const bounds = win.getBounds()
+  drag = {
+    cursor: screen.getCursorScreenPoint(),
+    bounds,
+    x: bounds.x,
+    y: bounds.y,
+    targetX: bounds.x,
+    targetY: bounds.y,
+    vx: 0,
+    vy: 0,
+    moved: false,
+    released: false,
+    ticked: false,
+    lastTime: 0,
+  }
 })
 
 ipcMain.on('pet:drag-move', () => {
-  if (win === null || win.isDestroyed() || drag === null) return
+  if (win === null || win.isDestroyed() || drag === null || drag.released) return
   const cursor = screen.getCursorScreenPoint()
-  const next = clampToDisplays(
+  const next = clampToDisplaysRaw(
     drag.bounds.x + (cursor.x - drag.cursor.x),
     drag.bounds.y + (cursor.y - drag.cursor.y),
   )
-  win.setBounds({ x: next.x, y: next.y, width: WINDOW_W, height: WINDOW_H })
+  drag.targetX = next.x
+  drag.targetY = next.y
+  drag.moved = true
+  ensureDragFrame()
 })
 
 ipcMain.on('pet:drag-end', () => {
-  if (win === null || win.isDestroyed() || drag === null) return
-  drag = null
-  savePosition(win.getBounds())
+  if (win === null || win.isDestroyed() || drag === null || drag.released) return
+  if (!drag.moved) {
+    drag = null
+    stopDragFrame()
+    savePosition(win.getBounds())
+    return
+  }
+  if (!drag.ticked) {
+    // The press was released before even one animation frame ran: land on
+    // the pointer's final target instead of leaving her at the start.
+    win.setPosition(Math.round(drag.targetX), Math.round(drag.targetY))
+    drag = null
+    stopDragFrame()
+    savePosition(win.getBounds())
+    return
+  }
+  drag.released = true
+  ensureDragFrame()
 })
 
 ipcMain.on('pet:set-visible', (_event, next) => {
