@@ -2,9 +2,9 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的玻璃质感**（0–100，0 关闭）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。
+给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的玻璃质感**（0–100，0 关闭，形象本身不是玻璃）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。拖动使用弹簧跟随，松手后有轻微惯性。
 
-Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable glass texture with a 0–100 intensity slider. Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.
+Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable glass texture (0–100 intensity; the pet sprites themselves are not glass). Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. Fully graphical, touch-friendly settings; no model, no API key, pure client-side. Dragging uses spring follow and a little release inertia.
 
 > 安装：`dsh plugin add dsh-claude-pet`（或 `dsh plugin --profile desktop add github:JERRY-hub26/dsh-claude-pet`）→ 重启 DSH。
 
@@ -22,7 +22,7 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 - **不规则眨眼**：每 9.2 秒三次、间隔不等（1.0s / 4.4s / 6.1s），配合呼吸、轻微摇晃与重心微动；摆幅会按形象高低自动缩放，高个子不会晃得更厉害。
 - **气泡台词**：纸白圆角气泡，单行铺开，24–52 秒随机碎碎念；台词按固定人设撰写（谨慎、礼貌、偶尔嘴硬）。
 - **液体玻璃**：设置页和网页气泡用同一档玻璃质感（磨砂、冷调高光、细边线），桌面气泡同步同一强度；滑杆 0–100 可调，0 关闭。
-- **摆放**：可拖动，松手后记住位置；支持四角停靠与边距设置；大小 60%–200%。
+- **摆放**：可拖动，拖动时弹簧跟随、松手带轻微惯性，松手后记住位置；支持四角停靠与边距设置；大小 60%–200%。
 - **右键菜单**：只有两项 —— 「碎碎念」和「查看余额」。
 - **设置侧边栏里的独立页**：她不只是一个小挂件 —— 打开「设置」，侧边栏里会和「通用」「外观」这些并列多出一项 **Claude 宠物**。页面顶部是她此刻的样子（当前形象、宽高、在哪个窗口、说一句 / 先藏起来），下面按「形象 / 位置 / 行为」分组，全部是滑杆、开关、三选一这类图形控件，不需要手改任何配置文件。推理强度那套玩法收在默认折叠的「高级选项」里，不碰它就不会出现在视野里。
 - **桌面浮窗**：主窗口最小化/隐藏时，桌面上单独显示一只宠物，可拖动、可右键、位置会记住；恢复窗口后自动收起。

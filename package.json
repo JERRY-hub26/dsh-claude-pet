@@ -1,11 +1,11 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "type": "module",
   "engines": {
     "dsh": ">=0.2.0"
   },
-  "description": "Claude desktop pet for DeepSeek Harness: three forms (Q chibi / youth / adult), each with blink, magnifier thinking and quill writing poses. Stays on your desktop after minimizing; optional reasoning-effort mapping (off by default). Adjustable glass texture (0–100) for the settings page and chatter bubbles; right-click menu has muttering and balance check; touch-friendly settings; no model or API key, pure client-side.",
+  "description": "Claude desktop pet for DeepSeek Harness: three forms (Q chibi / youth / adult), each with blink, magnifier thinking and quill writing poses. The settings page and chatter bubbles have adjustable glass texture (0-100; the sprites themselves are not glass); stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default); right-click menu has muttering and balance check; fully graphical touch-friendly settings; no model or API key, pure client-side. Dragging has spring follow and release inertia.",
   "author": "JerryHui",
   "license": "MIT",
   "repository": {
