@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的玻璃质感**（0–100，0 关闭）；右键只有碎碎念、查看余额两项；不需要模型，不需要 API Key，纯客户端。
+给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的玻璃质感**（0–100，0 关闭）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。
 
 Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable glass texture with a 0–100 intensity slider. Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. No model, no API key, pure client-side.
 
