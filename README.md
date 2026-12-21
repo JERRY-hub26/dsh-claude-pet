@@ -1,4 +1,4 @@
-﻿# dsh-claude-pet
+# dsh-claude-pet
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
@@ -29,6 +29,8 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 - **手机上也能用**：长按 0.55 秒出菜单（不用右键），设置页在窄屏改成上下两行的排法、滑杆占满整行，所有可点元素放大到 44px，名字输入框 16px 字号（iOS 聚焦不缩放），底部避开主页横条。
 
 ![设置页（液体玻璃）：顶部是她现在的样子，下面是形象、位置、行为三组，外观里有玻璃效果强度滑杆](docs/screenshots/settings-page.png)
+
+![碎碎念气泡的液体玻璃特写：彩色网页内容透过气泡被磨砂折射](docs/screenshots/bubble-glass-hero.png)
 
 ![液体玻璃气泡：强度 0 / 35 / 65 / 100，气泡后面的文字被真实磨砂晕开](docs/screenshots/bubble-glass.png)
 
@@ -206,4 +208,3 @@ docs/DETAIL.md     设计与实现细节
 ## License
 
 代码：MIT，见 [LICENSE](LICENSE)。人物形象与美术素材不在 MIT 许可范围内（见上方「素材与版权说明」）。
-
