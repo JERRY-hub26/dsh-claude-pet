@@ -2,9 +2,9 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的玻璃质感**（0–100，0 关闭，形象本身不是玻璃）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。拖动使用弹簧跟随，松手后有轻微惯性。
+给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的液体玻璃**（0–100，含 SVG 折射，0 关闭；形象本身不是玻璃）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。拖动使用弹簧跟随，松手后有轻微惯性。
 
-Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable glass texture (0–100 intensity; the pet sprites themselves are not glass). Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. Fully graphical, touch-friendly settings; no model, no API key, pure client-side. Dragging uses spring follow and a little release inertia.
+Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable liquid-glass texture (0–100; SVG refraction on the web; the sprites themselves are not glass). Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. Fully graphical, touch-friendly settings; no model, no API key, pure client-side. Dragging uses spring follow and a little release inertia.
 
 > 安装：`dsh plugin add dsh-claude-pet`（或 `dsh plugin --profile desktop add github:JERRY-hub26/dsh-claude-pet`）→ 重启 DSH。
 
