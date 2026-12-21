@@ -2,6 +2,11 @@
 
 只记用户看得见的变化。每个版本都在 GitHub Releases 有完整说明：<https://github.com/JERRY-hub26/dsh-claude-pet/releases>
 
+## 0.5.8
+
+- iOS / Android 移动端继续优化：跟随 `visualViewport` 应对软键盘和地址栏变化，气泡靠近左右边缘自动翻转方向、贴顶时自动改到宠物下方显示；关闭按钮触摸热区扩到 44px，名字输入框保持 16px 防 iOS 聚焦缩放。
+- 移动端效果图标题改为「移动端，也能顺手用」，副标注明 iOS / Android。
+
 ## 0.5.7
 
 - 重做移动端效果图：手机外框按 390×844 等比，宠物按 34vw 上限比例展示，避免手机画面被拉伸。
