@@ -163,7 +163,9 @@ body {
   padding: 0.62em 0.94em 0.66em;
   border-radius: 1.14em;
   border: 1px solid rgba(255, 255, 255, calc(0.35 + var(--dsh-cp-glass, 0.65) * 0.4));
-  background: var(--dsh-claude-pet-bubble-bg, var(--paper));
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.18)),
+    var(--dsh-claude-pet-bubble-bg, var(--paper));
   color: var(--ink);
   font-size: clamp(11px, calc(var(--w) * 0.105), 15px);
   font-weight: 500;

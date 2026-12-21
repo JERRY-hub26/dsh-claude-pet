@@ -147,7 +147,7 @@
     root.setProperty('--dsh-cp-glass', g.toFixed(2))
     root.setProperty('--dsh-cp-glass-blur', (g * 18).toFixed(1) + 'px')
     root.setProperty('--dsh-cp-glass-sat', Math.round(100 + g * 70) + '%')
-    root.setProperty('--dsh-claude-pet-bubble-bg', 'rgba(252, 251, 248, ' + (0.94 - g * 0.22).toFixed(2) + ')')
+    root.setProperty('--dsh-claude-pet-bubble-bg', 'rgba(252, 251, 248, ' + (0.94 - g * 0.30).toFixed(2) + ')')
     root.setProperty('--dsh-cp-bubble-blur', (g * 16).toFixed(1) + 'px')
     root.setProperty('--dsh-cp-bubble-sat', Math.round(100 + g * 55) + '%')
   }
