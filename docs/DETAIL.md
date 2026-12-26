@@ -258,12 +258,15 @@ advertised, and the delegation itself observed when a connection service is
 present.
 ## Declared host range
 
-`package.json` carries `engines.dsh: ">=0.2.0 <0.5.0"`. The Host reads that
-range with `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`,
-so the nightly channel (`0.2.2-rc.1`, `0.3.0-alpha.1`, …) counts as inside the
-range and `0.5.0` counts as outside it. 0.2.2 is the version the whole feature
-set was verified against (three forms, desktop window, balance, settings page);
-0.3.x/0.4.x are declared because the plugin only speaks the documented client
+`package.json` carries `engines.dsh: ">=0.2.0"`. The Host reads that range with
+`semver.satisfies(runtimeVersion, range, { includePrerelease: true })`, so
+nightlies such as `0.2.2-rc.1` and `0.3.0-rc.2` are inside it. 0.2.2 is the
+version the whole feature set was first verified against (three forms, desktop
+window, balance, settings page). 0.6.0 additionally adapts to the 0.3.0-rc.2
+client: the light/dark presentation follows `ctx.theme` (with a
+`prefers-color-scheme` fallback), and drag avoidance reads the new
+`data-composer-*` markers while keeping `.dsh-composer`. It still speaks only
+the documented client
 services (`slots`, `settings`, `locale`, `timer`, `sessions`,
 `modelDirectories`) and the two host services (`webServer`, `connection`). The
 plugin is defensive about missing services rather than about versions: optional
