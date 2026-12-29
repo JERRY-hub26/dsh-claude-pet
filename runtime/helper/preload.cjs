@@ -45,3 +45,16 @@ contextBridge.exposeInMainWorld('desktopPet', {
     ipcRenderer.send('pet:log', String(message))
   },
 })
+
+contextBridge.exposeInMainWorld('desktopAccount', {
+  /** The host-projected display name, or an empty string when unavailable. */
+  onProfile(callback) {
+    const listener = (_event, name) => callback(typeof name === 'string' ? name : '')
+    ipcRenderer.on('account:profile', listener)
+    return () => ipcRenderer.removeListener('account:profile', listener)
+  },
+  /** Leaves the daydream and closes only this sheet. */
+  close() {
+    ipcRenderer.send('account:close')
+  },
+})

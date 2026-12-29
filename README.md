@@ -2,9 +2,17 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-claude-pet)](https://www.npmjs.com/package/dsh-claude-pet) [![dsh.so risk](https://cdn.dsh.so/badge/dsh-claude-pet.svg)](https://www.dsh.so/artifact/dsh-claude-pet/?ref=badge) [![dshfind](https://dshfind.com/api/badge/JERRY-hub26/dsh-claude-pet?lang=zh)](https://dshfind.com/zh/plugins/JERRY-hub26/dsh-claude-pet)
 
-给 DeepSeek Harness 的网页界面加一只 Claude 桌宠：**Q 版、青年版、成年版三种形象**，**每一只都有完整的三套动作**（抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼）。把主窗口最小化之后，她还能留在桌面上；也可以（可选，默认关闭）按推理强度切换形象。设置页和碎碎念气泡带**可调强度的液体玻璃**（0–100，含 SVG 折射，0 关闭；形象本身不是玻璃）；右键只有碎碎念、查看余额两项；全图形化、触屏友好的设置；不需要模型，不需要 API Key，纯客户端。拖动使用弹簧跟随，松手后有轻微惯性。
+**一只住在 DeepSeek Harness 里的 Claude。她陪你工作，偶尔也骗你一下。**
 
-Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 adult, each with a full pose set — blink, magnifier thinking, quill writing. Stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default). The settings page and chatter bubbles have an adjustable liquid-glass texture (0–100; SVG refraction on the web; the sprites themselves are not glass). Right-click menu has exactly two items: 碎碎念 muttering and 查看余额 balance check. Fully graphical, touch-friendly settings; no model, no API key, pure client-side. Dragging uses spring follow and a little release inertia.
+Q 版、青年版、成年版三种形象，每一只都有完整的三套动作：抱书待机、举放大镜思考、握羽毛笔书写，外加眨眼。主窗口最小化后，她留在桌面；设置页和碎碎念气泡带可调强度的液体玻璃（0–100，含 SVG 折射，0 关闭；形象本身不是玻璃）；拖动时弹簧跟随，松手有轻微惯性。
+
+她还会开一个只演给你看的玩笑：打开默认关闭的「账号暂停彩蛋」，双击右键菜单里的「查看余额」——单击仍是真正的余额查询——她会忽然被停用。别担心，那张苹果风的暂停页完全在本地虚构。不接模型，不需要 API Key，纯客户端；名字、位置、大小、玻璃强度和推理强度换形象，都在图形化、触屏友好的设置里。
+
+**A Claude who lives in DeepSeek Harness. She keeps you company while you work — and, occasionally, pulls your leg.**
+
+Three forms (Q chibi / youth / adult), each with a full pose set: book-holding idle, magnifier thinking, quill writing, plus blinking. She stays on your desktop after minimizing. The settings page and chatter bubbles have adjustable liquid glass (0–100; SVG refraction on the web; the sprites themselves are not glass). Drag with spring follow and a little release inertia. Optional reasoning-effort-to-form mapping (off by default). The right-click menu offers muttering and Balance, each configurable; fully graphical, touch-friendly settings; no model, no API key, pure client-side.
+
+And then there is the joke she only plays for you. Turn on the account-suspension daydream (off by default) and double-click Balance — a single click still checks your real balance — to see her suddenly locked out of Claude. Don't worry: the Apple-inspired page is entirely local and fictional. No real account, balance, or chat is touched.
 
 > 安装：`dsh plugin add dsh-claude-pet`（或 `dsh plugin --profile desktop add github:JERRY-hub26/dsh-claude-pet`）→ 重启 DSH。
 
@@ -13,6 +21,18 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 ![三个形象、三套动作，会眨眼、会换姿势](docs/pet-demo.gif)
 
 ---
+
+## 一个只演给你看的玩笑
+
+她平时很乖。眨眼、思考、写字，偶尔在气泡里礼貌地嘴硬。直到你打开设置里的「账号暂停彩蛋」，在右键菜单的「查看余额」上按了第二下。
+
+这一次，桌面忽然安静下来：苹果风的暖纸质感，Claude 的星芒和衬线字标，一字一句告诉你账号已被停用。没有倒计时，也没有真正的处罚。**这张页面完全在你的机器上虚构，不是 Claude 官方界面，不登录，也不读取或改动任何真实账号、余额或聊天。**
+
+1. 打开 **设置 → Claude 宠物 → 彩蛋与菜单**，开启「账号暂停彩蛋」。它是默认关闭的。
+2. 在网页宠物或桌面浮窗上右键，**双击「查看余额」**。开启彩蛋后，单击会多等约 0.38 秒再查真实余额；第二次点击若落在同一入口上，才进入小剧场。关掉彩蛋，单击立即恢复原样。
+3. 右上角 **Sign out** 或 `Esc` 先到「已退出」恢复页；再按一次 `Esc` 或点 **Back to desktop** 就回来。**View it again** 可以重看。
+
+网页版把她的小剧场挂在页面顶层，盖住整个工作台；桌面浮窗则铺满整屏。`Review`、`Download`、`Delete` 等入口只会解释这是虚构演示，不会执行账户操作。想安静做事时关掉开关即可，她照旧只是那只趴在角落的桌宠。
 
 ## 功能
 
@@ -24,7 +44,8 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 - **液体玻璃**：设置页和网页气泡用同一档液态玻璃（SVG 折射、磨砂、冷调高光、细边线），桌面气泡同步同一强度；滑杆 0–100 可调，0 关闭。
 - **跟着应用主题走（DSH 0.3）**：在 DSH 里选浅色或深色，设置页的玻璃、气泡和关闭按钮会一起换，就算系统是另一种也不会错位；没有主题服务的旧界面仍跟随系统。
 - **摆放**：可拖动，拖动时弹簧跟随、松手带轻微惯性，松手后记住位置；支持四角停靠与边距设置；大小 60%–200%。
-- **右键菜单**：只有两项 —— 「碎碎念」和「查看余额」。
+- **右键菜单**：两个入口 —— 「碎碎念」和「查看余额」，都能在设置里单独关闭；两项都关掉时不弹空菜单。关闭「碎碎念」入口只影响菜单，不会停掉她偶尔的自动台词。
+- **双击「查看余额」的彩蛋（默认关闭，本地虚构）**：在设置里打开「账号暂停彩蛋」后，右键菜单里的「查看余额」单击仍是真实查余额，双击（网页和桌面浮窗都可以）才会打开一张苹果风格的 Claude 账号暂停页，使用官方星芒和衬线字标。为了让第二击能落在同一个入口上，开启彩蛋时单击会在约 0.38 秒内等待第二击，之后才发出余额查询；关掉彩蛋后立即恢复原来的单击即查。浮窗打开时铺满整个屏幕，盖住系统顶栏与桌面浮窗本身；网页里则挂到页面顶层，不会被宠物槽位的变换和裁剪困住。这是一张纯本地、纯演示的状态页：不登录、不读取也不修改任何真实账号、余额或聊天。右上角 Sign out 或 Esc 会先进入「已退出」恢复页，再按一次 Esc 或点 Back to desktop 关闭；View it again 可以重看。Review、Download、Delete 等其它入口只解释这是虚构演示，不执行账户操作。
 - **设置侧边栏里的独立页**：她不只是一个小挂件 —— 打开「设置」，侧边栏里会和「通用」「外观」这些并列多出一项 **Claude 宠物**。页面顶部是她此刻的样子（当前形象、宽高、在哪个窗口、说一句 / 先藏起来），下面按「形象 / 位置 / 行为」分组，全部是滑杆、开关、三选一这类图形控件，不需要手改任何配置文件。推理强度那套玩法收在默认折叠的「高级选项」里，不碰它就不会出现在视野里。
 - **桌面浮窗**：主窗口最小化/隐藏时，桌面上单独显示一只宠物，可拖动、可右键、位置会记住；恢复窗口后自动收起。
 - **移动端（iOS / Android）也能用**：长按 0.55 秒出菜单（不用右键），设置页在窄屏改成上下两行的排法、滑杆占满整行，所有可点元素放大到 44px，名字输入框 16px 字号（iOS 聚焦不缩放），底部避开主页横条；软键盘弹出时按 `visualViewport` 收起，气泡靠近左右边缘会自动翻转，顶部贴边时改到下方显示。
@@ -37,7 +58,7 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 
 ![她在桌面上说话](docs/screenshots/desktop-greeting.png)
 
-![右键菜单只有两项](docs/screenshots/desktop-menu.png)
+![桌面浮窗的右键菜单：碎碎念与查看余额（旧版截图；现在每个入口都可在设置里单独关闭）](docs/screenshots/desktop-menu.png)
 
 ## 三种形象
 
@@ -51,7 +72,7 @@ Claude desktop pet for DeepSeek Harness: Q chibi / 青年版 youth / 成年版 a
 
 ![移动端的样子：长按出菜单](docs/screenshots/phone.png)
 
-窄屏下她按 34vw 封顶，不会霸占整个屏幕；长按 0.55 秒弹出同样的两项菜单（触屏没有右键）；菜单项和关闭按钮放大到 44px，贴着底部的形象会避开刘海与主页横条。
+窄屏下她按 34vw 封顶，不会霸占整个屏幕；长按 0.55 秒弹出同样的菜单（触屏没有右键；截图为首版的两个入口）；菜单项和关闭按钮放大到 44px，贴着底部的形象会避开刘海与主页横条。
 
 ## 安装
 
@@ -139,6 +160,7 @@ DSH 会按这个范围判断能不能装；装完想确认自己跑的是哪一�
 - 桌面浮窗与主程序之间的通信只走 `127.0.0.1` 上的随机端口，并带一次性随机 token，无外部监听。
 - 插件在主程序上开的那两条 HTTP 路由会先过 DSH 自己的访问检查（`ctx.connection.requestRejection`）：Host 必须是本机、`Origin` 必须同源，任何浏览器里打开的第三方网页调不到它们，也读不到返回内容。插件不设 `Access-Control-Allow-Origin`。
 - 插件不收集、不上传任何使用数据；没有遥测、没有崩溃上报。
+- 「账号暂停彩蛋」不登录 Claude，不读取或修改任何真实账号、余额、聊天或系统凭据。它只把宠物的自定义名字（没有就用 Claude）和本机日期画在一张本地 HTML 上；页面没有外部字体、图片、脚本或网络请求。彩蛋和真实的余额查询共用「查看余额」入口，但单击与双击两条路径互不相干：双击只打开本地页面，不会发出余额请求。
 - 唯一的对外网络请求是**你主动点「查看余额」时**的余额查询：DeepSeek 官方 Key 会请求 `https://api.deepseek.com/user/balance`；`deepseek-account` 走本地账号服务。其他供应商不发请求，直接按规则显示「当前服务商暂不支持余额查询」。
 - 桌面浮窗会拉起一个 Electron 进程（仅限最小化期间），它只加载本仓库内的本地页面，不加载远程页面。
 
@@ -170,7 +192,10 @@ DSH 会按这个范围判断能不能装；装完想确认自己跑的是哪一�
 | 水平 / 垂直边距 | 0–240 px |
 | 显示在 | 都显示 / 仅桌面 / 仅网页 / 都不显示 |
 | 桌面浮窗 | 最小化后是否留在桌面（非桌面版会显示为不可用） |
-| 碎碎念 | 是否随机说话 |
+| 碎碎念 | 是否随机冒泡说话；和右键菜单里的「碎碎念」入口是两件事 |
+| 账号暂停彩蛋 | 默认关闭；开启后双击右键菜单里的「查看余额」，打开本地虚构的 Claude 账号暂停页 |
+| 右键菜单 · 碎碎念 | 默认开启；是否保留菜单里的「碎碎念」入口 |
+| 右键菜单 · 查看余额 | 默认开启；是否保留真实的余额查询入口，与暂停彩蛋无关 |
 
 ## 目录结构
 
@@ -185,9 +210,13 @@ runtime/helper/
   pet.js           浮窗逻辑（状态轮询、气泡、菜单）
   pet.css          与客户端一致的贴图动画与气泡样式
   lines.js         浮窗用的台词表
+  account.html     本地虚构的账号暂停页
+  account.css      暂停页样式（浅色 / 深色、窄屏、减弱动态效果）
+  account.js       暂停页交互（恢复页、焦点管理、按键）
 assets/            三态贴图（idle 是两帧雪碧图）
 locale/            中英文设置文案
 docs/DETAIL.md     设计与实现细节
+tests/             兼容性与本地彩蛋的回归测试（node --test）
 ```
 
 ## 开发
@@ -204,6 +233,7 @@ docs/DETAIL.md     设计与实现细节
 
 - 本仓库的**代码**采用 MIT 许可，见 [LICENSE](LICENSE)。
 - 插件使用的人物形象及截图等美术素材来自网络，原作者不详；相关权利归原作者所有。这些素材**不在 MIT 许可范围内**。
+- 「账号暂停彩蛋」是对 Claude 界面风格的学习性模仿，其中出现的 Claude 名称、星芒字标等相关权利归其权利人所有；该页面是本地虚构演示，不代表与 Anthropic 有关联或获其认可。
 - 本插件仅用于学习与个人使用，不用于商业用途。若您是原作者或权利人，不希望相关素材被使用，请通过 [Issues](https://github.com/JERRY-hub26/dsh-claude-pet/issues) 联系，我会在看到后尽快删除或替换。
 - 如需将本插件用于商业场景，请先自行确认所用素材的授权。
 

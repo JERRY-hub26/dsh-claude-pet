@@ -1,11 +1,11 @@
 {
   "name": "dsh-claude-pet",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "type": "module",
   "engines": {
     "dsh": ">=0.2.0"
   },
-  "description": "Claude desktop pet for DeepSeek Harness: three forms (Q chibi / youth / adult), each with blink, magnifier thinking and quill writing poses. The settings page and chatter bubbles have adjustable liquid-glass texture (0-100; SVG refraction on the web; the sprites themselves are not glass), following the in-app light or dark theme on DSH 0.3; stays on your desktop after minimizing; optional reasoning-effort-to-form mapping (off by default); right-click menu has muttering and balance check; fully graphical touch-friendly settings; no model, no API key, pure client-side. Dragging has spring follow and release inertia, and a released pet avoids the composer.",
+  "description": "A Claude who lives in DeepSeek Harness. She keeps you company while you work — and, if you let her, borrows your Balance screen for one very small, entirely fictional panic. Turn on the optional account-suspension daydream (off by default), then double-click Balance in the right-click menu: your Claude appears to be locked out. It is a quiet, Apple-inspired page drawn entirely on your machine — no real account or balance is touched, and no request leaves your computer. Sign out or Esc brings you back. A single click still checks your real balance. Three forms, each with a full pose set; adjustable liquid glass; a desktop companion that stays when the window goes away; graphical touch-friendly settings; optional reasoning-effort-to-form mapping. No model. No API key. Just her — with a mischievous streak.",
   "author": "JerryHui",
   "license": "MIT",
   "repository": {
@@ -22,7 +22,7 @@
     "ui"
   ],
   "scripts": {
-    "test": "node --test tests/compat.test.mjs"
+    "test": "node --test tests/compat.test.mjs tests/account.test.mjs tests/egg.test.mjs"
   },
   "main": "./lib/index.js",
   "exports": {
@@ -35,6 +35,9 @@
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "runtime/helper/account.css",
+    "runtime/helper/account.html",
+    "runtime/helper/account.js",
     "runtime/helper/index.html",
     "runtime/helper/lines.js",
     "runtime/helper/main.cjs",

@@ -44,6 +44,7 @@ window.PET_LINES = {
     ui: {
       chatter: '碎碎念',
       balance: '查看余额',
+      balanceEgg: '单击查余额，双击查看账号暂停彩蛋',
       checking: '稍等，我去核对一下。',
       unsupported: '当前服务商暂不支持余额查询',
       provider: '当前服务商：',
@@ -87,6 +88,7 @@ window.PET_LINES = {
     ui: {
       chatter: 'Say something',
       balance: 'Balance',
+      balanceEgg: 'Click to check balance; double-click for the account-suspension daydream',
       checking: 'One moment, let me verify.',
       unsupported: 'This provider does not support balance checks',
       provider: 'Provider: ',

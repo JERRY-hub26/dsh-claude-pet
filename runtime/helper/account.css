@@ -1,0 +1,929 @@
+html, body { margin: 0; width: 100%; height: 100%; background: #f8f5ef; }
+body { overflow: hidden; }
+.dsh-claude-pet-account [hidden] { display: none !important; }
+.dsh-claude-pet-account {
+  --dsh-cp-account-ink: #282521;
+  --dsh-cp-account-muted: #6c655c;
+  --dsh-cp-account-faint: #8b8278;
+  --dsh-cp-account-accent: #cf6e4d;
+  --dsh-cp-account-line: rgba(61, 51, 41, 0.09);
+  --dsh-cp-account-paper: #f8f5ef;
+  --dsh-cp-account-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --dsh-cp-account-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: var(--dsh-cp-account-ink);
+  background-color: var(--dsh-cp-account-paper);
+  background-image:
+    radial-gradient(ellipse 58% 38% at 10% -4%, rgba(222, 135, 97, 0.13), transparent 72%),
+    radial-gradient(ellipse 48% 34% at 94% 6%, rgba(238, 208, 178, 0.24), transparent 74%),
+    linear-gradient(180deg, #faf8f3 0%, #f8f5ef 55%, #f6f2eb 100%);
+  font-family: var(--dsh-cp-account-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: normal;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  outline: none;
+  animation: dsh-claude-pet-account-in 280ms ease-out both;
+}
+
+.dsh-claude-pet-account *,
+.dsh-claude-pet-account *::before,
+.dsh-claude-pet-account *::after {
+  box-sizing: border-box;
+}
+
+.dsh-claude-pet-account button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.dsh-claude-pet-account__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 70px;
+  padding: 0 clamp(20px, 4.4vw, 58px);
+  border-bottom: 1px solid rgba(65, 52, 39, 0.075);
+  background: rgba(250, 248, 243, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+}
+
+.dsh-claude-pet-account__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.dsh-claude-pet-account__brand-mark {
+  display: block;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  color: #d97757;
+}
+
+.dsh-claude-pet-account__wordmark {
+  display: inline-block;
+  color: #24211d;
+  font-family: var(--dsh-cp-account-serif);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transform: translateY(-0.5px);
+}
+
+.dsh-claude-pet-account__brand-divider {
+  display: block;
+  flex: none;
+  width: 1px;
+  height: 19px;
+  margin: 0 3px 0 5px;
+  background: rgba(54, 47, 40, 0.16);
+}
+
+.dsh-claude-pet-account__brand-app {
+  color: #746d64;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+
+.dsh-claude-pet-account__account-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dsh-claude-pet-account__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: min(240px, 28vw);
+  padding: 3px 12px 3px 3px;
+  border: 1px solid rgba(68, 56, 42, 0.075);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.dsh-claude-pet-account__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f0ddcf, #e8cdbc);
+  color: #8f4e36;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dsh-claude-pet-account__user-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #514b44;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsh-claude-pet-account__signout,
+.dsh-claude-pet-account__secondary {
+  border: 1px solid rgba(53, 45, 36, 0.14);
+  background: rgba(255, 255, 255, 0.74);
+  color: #322e29;
+  box-shadow: 0 1px 2px rgba(48, 37, 24, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms cubic-bezier(0.22, 0.8, 0.24, 1), border-color 160ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dsh-claude-pet-account__signout {
+  flex: none;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dsh-claude-pet-account__signout:active,
+.dsh-claude-pet-account__secondary:active {
+  background: rgba(244, 238, 230, 0.94);
+  transform: scale(0.975);
+}
+
+.dsh-claude-pet-account__signout:focus-visible,
+.dsh-claude-pet-account__primary:focus-visible,
+.dsh-claude-pet-account__secondary:focus-visible,
+.dsh-claude-pet-account__action:focus-visible {
+  outline: 2px solid #c86644;
+  outline-offset: 3px;
+}
+
+.dsh-claude-pet-account__page {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(34px, 5vh, 52px) clamp(22px, 5vw, 62px) 60px;
+  animation: dsh-claude-pet-account-rise 420ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+.dsh-claude-pet-account__status-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dsh-claude-pet-account__lock {
+  display: block;
+  flex: none;
+  width: 43px;
+  height: 52px;
+  color: #c36b4e;
+  filter: drop-shadow(0 5px 7px rgba(166, 92, 60, 0.12));
+}
+
+.dsh-claude-pet-account__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(188, 100, 68, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 249, 243, 0.76);
+  color: #8e513c;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  box-shadow: 0 1px 1px rgba(110, 62, 39, 0.025);
+}
+
+.dsh-claude-pet-account__dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d17451;
+  box-shadow: 0 0 0 3px rgba(209, 116, 81, 0.13);
+}
+
+.dsh-claude-pet-account__title {
+  max-width: 860px;
+  margin: 20px 0 19px;
+  color: #27231f;
+  font-family: var(--dsh-cp-account-serif);
+  font-size: clamp(35px, 4.05vw, 51px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.dsh-claude-pet-account__name {
+  color: #b65d40;
+}
+
+.dsh-claude-pet-account__lede {
+  max-width: 700px;
+  margin: 0 0 11px;
+  color: #5b544b;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+}
+
+.dsh-claude-pet-account__lede strong {
+  color: #39332d;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dsh-claude-pet-account__eyebrow {
+  margin: 30px 0 12px;
+  color: #887d70;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.dsh-claude-pet-account__review {
+  width: 100%;
+  max-width: 780px;
+  padding: 4px 27px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1px 2px rgba(63, 49, 35, 0.035), 0 20px 48px -29px rgba(76, 53, 32, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+  backdrop-filter: blur(20px) saturate(1.22);
+}
+
+.dsh-claude-pet-account__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(75, 61, 46, 0.075);
+}
+
+.dsh-claude-pet-account__step:last-child {
+  border-bottom: 0;
+}
+
+.dsh-claude-pet-account__step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border: 1px solid rgba(169, 104, 71, 0.09);
+  border-radius: 50%;
+  background: #f3e8dc;
+  color: #9c5a3d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dsh-claude-pet-account__step-title {
+  margin: 0 0 3px;
+  color: #302b25;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.dsh-claude-pet-account__step-copy {
+  margin: 0;
+  color: #756c61;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.dsh-claude-pet-account__primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 25px;
+  border: 0;
+  border-radius: 999px;
+  background: #292521;
+  color: #fdfaf6;
+  box-shadow: 0 9px 20px -10px rgba(41, 32, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dsh-claude-pet-account[data-view="suspended"] .dsh-claude-pet-account__primary {
+  margin-top: 24px;
+}
+
+.dsh-claude-pet-account__primary:active {
+  transform: scale(0.975);
+  background: #191612;
+}
+
+.dsh-claude-pet-account__section-title {
+  margin: 38px 0 13px;
+  color: #38322c;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.dsh-claude-pet-account__options {
+  width: 100%;
+  max-width: 780px;
+  overflow: hidden;
+  border: 1px solid var(--dsh-cp-account-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 1px 2px rgba(63, 49, 35, 0.025), inset 0 1px 0 rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.dsh-claude-pet-account__action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 70px;
+  padding: 15px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--dsh-cp-account-line);
+  border-radius: 0;
+  background: transparent;
+  color: #37312b;
+  cursor: pointer;
+  text-align: left;
+  transition: background 150ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dsh-claude-pet-account__action:last-child {
+  border-bottom: 0;
+}
+
+.dsh-claude-pet-account__action:active {
+  background: rgba(185, 111, 76, 0.105);
+}
+
+.dsh-claude-pet-account__action:focus-visible {
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+.dsh-claude-pet-account__action-icon {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #9e6046;
+}
+
+.dsh-claude-pet-account__action-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dsh-claude-pet-account__action-title {
+  color: #38312b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+}
+
+.dsh-claude-pet-account__action-subtitle {
+  margin-top: 2px;
+  color: #7c7469;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.dsh-claude-pet-account__chevron {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  color: #aea49a;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.dsh-claude-pet-account__action.is-danger .dsh-claude-pet-account__action-icon,
+.dsh-claude-pet-account__action.is-danger .dsh-claude-pet-account__action-title {
+  color: #a74a3d;
+}
+
+.dsh-claude-pet-account__action.is-danger:active {
+  background: rgba(175, 69, 55, 0.09);
+}
+
+.dsh-claude-pet-account__footer {
+  margin: 27px 0 0;
+  color: #958b80;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+}
+
+.dsh-claude-pet-account__toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  width: max-content;
+  max-width: min(540px, calc(100vw - 32px));
+  padding: 13px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(39, 35, 30, 0.93);
+  color: #fdfaf5;
+  box-shadow: 0 18px 38px -16px rgba(35, 25, 16, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  text-align: center;
+  letter-spacing: 0.002em;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px) scale(0.98);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 0.8, 0.24, 1), visibility 0s linear 240ms;
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+}
+
+.dsh-claude-pet-account__toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 0.8, 0.24, 1), visibility 0s;
+}
+
+/* The way out of the fiction is a soft landing, not another warning. */
+.dsh-claude-pet-account[data-view="exited"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7f3ec;
+  background-image:
+    radial-gradient(ellipse 55% 48% at 50% 25%, rgba(255, 252, 246, 0.95), transparent 72%),
+    radial-gradient(ellipse 48% 46% at 15% 0%, rgba(231, 183, 146, 0.22), transparent 75%),
+    linear-gradient(150deg, #faf6ef 0%, #f4efe7 56%, #f1ebe2 100%);
+}
+
+.dsh-claude-pet-account__exit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(26px, 6vh, 58px) clamp(20px, 5vw, 48px);
+}
+
+.dsh-claude-pet-account__exit-inner {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  padding: clamp(34px, 5vw, 52px) clamp(24px, 5vw, 50px) clamp(28px, 4vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 32px;
+  background: rgba(255, 253, 249, 0.67);
+  box-shadow: 0 1px 2px rgba(65, 50, 34, 0.035), 0 36px 80px -36px rgba(91, 61, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  text-align: center;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+  animation: dsh-claude-pet-account-pop 440ms cubic-bezier(0.22, 0.85, 0.28, 1) both;
+}
+
+.dsh-claude-pet-account__exit-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dsh-claude-pet-account__exit-inner::before {
+  content: '';
+  position: absolute;
+  top: -142px;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 137, 98, 0.21) 0%, rgba(233, 181, 149, 0.085) 40%, transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dsh-claude-pet-account__exit-mark {
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 27px;
+  color: #d97757;
+  filter: drop-shadow(0 10px 14px rgba(190, 101, 68, 0.19));
+}
+
+.dsh-claude-pet-account__exit-kicker {
+  margin: 0 0 13px;
+  color: #a5654b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dsh-claude-pet-account__exit-title {
+  margin: 0 0 17px;
+  color: #28231e;
+  font-family: var(--dsh-cp-account-serif);
+  font-size: clamp(32px, 4vw, 43px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.dsh-claude-pet-account__exit-copy {
+  max-width: 432px;
+  margin: 0 auto;
+  color: #665d53;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: -0.003em;
+  text-wrap: pretty;
+}
+
+.dsh-claude-pet-account__exit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 29px;
+}
+
+.dsh-claude-pet-account__secondary {
+  min-height: 46px;
+  padding: 12px 21px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.dsh-claude-pet-account__exit-hint {
+  margin: 21px 0 0;
+  color: #94897d;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+}
+
+@keyframes dsh-claude-pet-account-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dsh-claude-pet-account-rise {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dsh-claude-pet-account-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dsh-claude-pet-account__signout:hover,
+  .dsh-claude-pet-account__secondary:hover {
+    border-color: rgba(53, 45, 36, 0.19);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 3px 9px -3px rgba(48, 37, 24, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .dsh-claude-pet-account__primary:hover {
+    background: #17140f;
+    box-shadow: 0 12px 24px -10px rgba(41, 32, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .dsh-claude-pet-account__primary:active {
+    transform: translateY(0) scale(0.975);
+  }
+
+  .dsh-claude-pet-account__action:hover {
+    background: rgba(214, 139, 101, 0.075);
+  }
+
+  .dsh-claude-pet-account__action:hover .dsh-claude-pet-account__chevron {
+    color: #a66447;
+    transform: translateX(2px);
+  }
+
+  .dsh-claude-pet-account__action.is-danger:hover {
+    background: rgba(183, 73, 59, 0.07);
+  }
+}
+
+@media (max-width: 680px) {
+  .dsh-claude-pet-account__topbar {
+    height: 62px;
+    gap: 12px;
+    padding: 0 17px;
+  }
+
+  .dsh-claude-pet-account__brand {
+    gap: 7px;
+  }
+
+  .dsh-claude-pet-account__brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dsh-claude-pet-account__wordmark {
+    font-size: 24px;
+  }
+
+  .dsh-claude-pet-account__brand-divider {
+    margin: 0 1px 0 2px;
+  }
+
+  .dsh-claude-pet-account__brand-app {
+    font-size: 11.5px;
+  }
+
+  .dsh-claude-pet-account__account-area {
+    gap: 7px;
+  }
+
+  .dsh-claude-pet-account__signout {
+    min-height: 38px;
+    padding: 8px 14px;
+  }
+
+  .dsh-claude-pet-account__page {
+    padding: 29px 18px 46px;
+  }
+
+  .dsh-claude-pet-account__status-row {
+    gap: 14px;
+  }
+
+  .dsh-claude-pet-account__lock {
+    width: 36px;
+    height: 44px;
+  }
+
+  .dsh-claude-pet-account__chip {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .dsh-claude-pet-account__title {
+    margin: 17px 0 15px;
+  }
+
+  .dsh-claude-pet-account__lede {
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+
+  .dsh-claude-pet-account__lede strong {
+    white-space: normal;
+  }
+
+  .dsh-claude-pet-account__eyebrow {
+    margin-top: 26px;
+  }
+
+  .dsh-claude-pet-account__review {
+    padding: 2px 17px;
+    border-radius: 19px;
+  }
+
+  .dsh-claude-pet-account__step {
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .dsh-claude-pet-account__step-number {
+    width: 26px;
+    height: 26px;
+    font-size: 11.5px;
+  }
+
+  .dsh-claude-pet-account__step-title {
+    font-size: 14.5px;
+  }
+
+  .dsh-claude-pet-account__step-copy {
+    font-size: 13px;
+  }
+
+  .dsh-claude-pet-account[data-view="suspended"] .dsh-claude-pet-account__primary {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+  }
+
+  .dsh-claude-pet-account__section-title {
+    margin-top: 32px;
+    font-size: 18px;
+  }
+
+  .dsh-claude-pet-account__options {
+    border-radius: 16px;
+  }
+
+  .dsh-claude-pet-account__action {
+    gap: 11px;
+    min-height: 64px;
+    padding: 13px 15px;
+  }
+
+  .dsh-claude-pet-account__action-title {
+    font-size: 14px;
+  }
+
+  .dsh-claude-pet-account__action-subtitle {
+    font-size: 12.5px;
+  }
+
+  .dsh-claude-pet-account__footer {
+    margin-top: 22px;
+    font-size: 12px;
+  }
+
+  .dsh-claude-pet-account__exit-inner {
+    border-radius: 26px;
+  }
+
+  .dsh-claude-pet-account__exit-mark {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 23px;
+  }
+
+  .dsh-claude-pet-account__exit-copy {
+    font-size: 14.5px;
+  }
+
+  .dsh-claude-pet-account__exit-actions {
+    gap: 9px;
+  }
+
+  .dsh-claude-pet-account__exit-actions .dsh-claude-pet-account__primary,
+  .dsh-claude-pet-account__exit-actions .dsh-claude-pet-account__secondary {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 450px) {
+  .dsh-claude-pet-account__brand-divider,
+  .dsh-claude-pet-account__brand-app {
+    display: none;
+  }
+
+  .dsh-claude-pet-account__user {
+    padding-right: 3px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .dsh-claude-pet-account__user-name {
+    display: none;
+  }
+
+  .dsh-claude-pet-account__title {
+    font-size: 32px;
+  }
+
+  .dsh-claude-pet-account__exit-actions {
+    flex-direction: column;
+  }
+
+  .dsh-claude-pet-account__exit-actions .dsh-claude-pet-account__primary,
+  .dsh-claude-pet-account__exit-actions .dsh-claude-pet-account__secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsh-claude-pet-account,
+  .dsh-claude-pet-account__page,
+  .dsh-claude-pet-account__exit-inner {
+    animation: none;
+  }
+
+  .dsh-claude-pet-account *,
+  .dsh-claude-pet-account *::before,
+  .dsh-claude-pet-account *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .dsh-claude-pet-account__review,
+  .dsh-claude-pet-account__options,
+  .dsh-claude-pet-account__exit-inner {
+    border-color: #857767;
+    background: #fffdf9;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .dsh-claude-pet-account__lede,
+  .dsh-claude-pet-account__step-copy,
+  .dsh-claude-pet-account__action-subtitle,
+  .dsh-claude-pet-account__exit-copy {
+    color: #453e36;
+  }
+
+  .dsh-claude-pet-account__chip,
+  .dsh-claude-pet-account__eyebrow,
+  .dsh-claude-pet-account__footer,
+  .dsh-claude-pet-account__exit-hint {
+    color: #65594d;
+  }
+}

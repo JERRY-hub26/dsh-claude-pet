@@ -60,6 +60,7 @@ if (process.platform === 'win32') {
 app.setName('dsh-claude-pet')
 
 let win = null
+let accountWin = null
 let interactive = false
 let drag = null
 let dragTimer = null
@@ -111,6 +112,12 @@ async function pollState() {
     misses = 0
     if (data !== null && typeof data === 'object' && data.version !== stateVersion) {
       console.log('[dsh-claude-pet] state v' + String(data.version) + ': ' + JSON.stringify(data.pet))
+      // Turning the daydream off in Settings should end an already-open one,
+      // not merely stop the next double-click. The pet window may be hidden
+      // behind the sheet, so `pet:set-visible` alone is not enough here.
+      if (accountWin !== null && (data.pet === null || typeof data.pet !== 'object' || data.pet.accountEgg !== true)) {
+        closeAccountWindow()
+      }
       // Only remember the version once the page has it, or a message sent
       // while the page was loading would be lost for good.
       if (deliver({ type: 'state', pet: data.pet })) stateVersion = data.version
@@ -340,6 +347,102 @@ function createWindow() {
   })
 }
 
+function closeAccountWindow() {
+  if (accountWin === null || accountWin.isDestroyed()) {
+    accountWin = null
+    return
+  }
+  const closing = accountWin
+  accountWin = null
+  closing.close()
+}
+
+/**
+ * The desktop pet's daydream, opened by double-clicking Balance in its menu.
+ * This is a separate, opaque sheet rather than a resized transparent pet
+ * window: a full page needs ordinary mouse handling, scrollbars and a real
+ * focused window. Nothing here talks to an account service; only the display
+ * name comes from the local host.
+ */
+async function openAccountWindow() {
+  if (accountWin !== null && !accountWin.isDestroyed()) {
+    accountWin.show()
+    accountWin.focus()
+    return
+  }
+  let target = screen.getPrimaryDisplay()
+  if (win !== null && !win.isDestroyed()) {
+    try {
+      target = screen.getDisplayMatching(win.getBounds())
+    } catch {
+      // A display list can change between a drag and this call.
+    }
+  }
+  const area = target.bounds
+  const sheet = new BrowserWindow({
+    x: area.x,
+    y: area.y,
+    width: area.width,
+    height: area.height,
+    show: false,
+    useContentSize: true,
+    frame: false,
+    transparent: false,
+    backgroundColor: '#f8f5ef',
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    movable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    hasShadow: false,
+    focusable: true,
+    title: 'Claude Account Center',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: false,
+      backgroundThrottling: false,
+      spellcheck: false,
+    },
+  })
+  accountWin = sheet
+  sheet.setAlwaysOnTop(true, process.platform === 'darwin' ? 'floating' : 'screen-saver')
+  sheet.webContents.on('context-menu', (event) => event.preventDefault())
+  sheet.on('closed', () => {
+    if (accountWin === sheet) accountWin = null
+  })
+  let pageReady = false
+  let pendingName = null
+  const deliverProfile = (value) => {
+    if (accountWin !== sheet || sheet.isDestroyed()) return
+    const name = typeof value === 'string' ? value : ''
+    if (!pageReady) {
+      pendingName = name
+      return
+    }
+    sheet.webContents.send('account:profile', name)
+  }
+  request('/profile', 'GET')
+    .then((data) => deliverProfile(data && typeof data.name === 'string' ? data.name : ''))
+    .catch(() => deliverProfile(''))
+  try {
+    // Never hold the sheet hostage to a slow profile lookup: the impersonal
+    // title is a complete first frame, and a late name can arrive after it.
+    await sheet.loadFile(path.join(__dirname, 'account.html'))
+    if (accountWin !== sheet || sheet.isDestroyed()) return
+    pageReady = true
+    sheet.webContents.send('account:profile', pendingName === null ? '' : pendingName)
+    sheet.show()
+    sheet.focus()
+  } catch (error) {
+    if (accountWin === sheet) closeAccountWindow()
+    console.error('[dsh-claude-pet] account daydream could not open', error)
+  }
+}
+
 ipcMain.on('pet:interactive', (_event, next) => {
   setInteractive(next === true)
 })
@@ -405,6 +508,7 @@ ipcMain.on('pet:set-visible', (_event, next) => {
     win.showInactive()
     console.log('[dsh-claude-pet] shown at ' + JSON.stringify(win.getBounds()))
   } else {
+    closeAccountWindow()
     setInteractive(false)
     win.hide()
     console.log('[dsh-claude-pet] hidden')
@@ -413,7 +517,12 @@ ipcMain.on('pet:set-visible', (_event, next) => {
 
 ipcMain.on('pet:ask', (_event, what) => {
   if (what === 'balance') askBalance()
+  else if (what === 'account') openAccountWindow()
   else pollState()
+})
+
+ipcMain.on('account:close', () => {
+  closeAccountWindow()
 })
 
 ipcMain.on('pet:quit', () => {

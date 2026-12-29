@@ -30,8 +30,20 @@ window*).
   held to.
 - **Reacts when poked**, with a small squash-and-hop and a line of dialogue.
 - **Can be closed** with the × that appears on hover, or reopened from settings.
-- **Has a right-click menu** with exactly two entries: 碎碎念 (say something now)
-  and 查看余额 (ask the provider for the current balance).
+- **Has a right-click menu** with two optional entries: 碎碎念 (say something now)
+  and 查看余额 (ask the provider for the current balance). Each can be turned
+  off in settings; with both off there is no empty popup. Turning off the menu
+  entry does not stop ambient chatter.
+- **Can play a local-only daydream.** The optional, off-by-default account
+  suspension egg opens on a double-click of the menu's 查看余额 (Balance) entry;
+  a single click still asks the provider for the real balance after a short
+  double-click window while the egg is on. Its Claude account page is fictional:
+  no login, no account, balance or chat access and no network requests. Sign
+  out (or Esc) reaches an offline "signed out" recovery view; Esc again or Back
+  to desktop closes it. The other account controls only explain that nothing
+  happened. In the web view the page is portalled to the document body and
+  clears DSH Desktop's Windows caption-control area; in the desktop helper it
+  is a separate full-screen always-on-top window.
 - **Answers to a name you choose** — empty means the default, Claude.
 - **Stays on the desktop when the app is minimised.** A separate transparent,
   always-on-top Electron window carries the same pet, bubble and menu, so she is
@@ -272,7 +284,10 @@ services (`slots`, `settings`, `locale`, `timer`, `sessions`,
 plugin is defensive about missing services rather than about versions: optional
 services are read through `ctx.get(name, false)`, so a Host that lacks
 `connection`, `deepseekAccount` or `agentDefaultModel` degrades instead of
-throwing.
+throwing. The 0.7.1 release changes no host contract: it removes the theme's
+dialog width and height caps from the full-window fictional account page and
+rewrites the package and README introduction around that opt-in, local-only
+daydream.
 
 The market card's "host requirement" line is not read from this repository. The
 list builds its index from the npm registry record of the published version:

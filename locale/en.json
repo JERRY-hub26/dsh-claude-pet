@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Claude pet",
-    "description": "Assign a different Claude form to each reasoning effort level - raise the effort and she grows up. Three forms (chibi, youth, adult), each with a full pose set: blink, magnifier while thinking, quill while writing. Stays on your desktop after the window is minimised; the right-click menu holds exactly two items: chatter and a balance check. Fully graphical, touch-friendly settings.",
+    "description": "A Claude who lives in DeepSeek Harness. She keeps you company while you work — and, if you let her, borrows your Balance screen for one very small, entirely fictional panic. Turn on the account-suspension daydream (off by default), then double-click Balance in the right-click menu and she appears to be locked out. It is a quiet, Apple-inspired page drawn entirely on your machine; no real account or balance is touched, and no request leaves your computer. Sign out or Esc brings you back. A single click still checks your real balance. Three forms, each with a full pose set; adjustable liquid glass; a desktop companion that stays when the window goes away. No model, no API key. Just her — with a mischievous streak.",
     "detail": "docs/DETAIL.md"
   }
 }

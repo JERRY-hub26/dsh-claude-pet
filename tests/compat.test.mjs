@@ -39,6 +39,7 @@ function boot({ systemLight = true, providedTheme = undefined } = {}) {
       return { type, props: props ?? {}, children }
     },
     useState(initial) { return [typeof initial === 'function' ? initial() : initial, () => {}] },
+    useRef(initial) { return { current: initial } },
     useEffect() {},
     useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot() },
   }

@@ -24,6 +24,9 @@
     skin: 'q',
     glass: 65,
     visible: false,
+    accountEgg: false,
+    menuChatter: true,
+    menuBalance: true,
   }
 
   // Each form is drawn at the same width and as tall as its art is. The sheets
@@ -117,7 +120,12 @@
   let pokeTimer = 0
   let drag = null
   let menuOpen = false
+  let menuBalanceTimer = 0
+  let menuBalancePress = null
   let greeted = false
+
+  const EGG_CLICK_WINDOW_MS = 380
+  const EGG_CLICK_SLOP_PX = 24
 
   const lines = () => window.PET_LINES[state.lang] || window.PET_LINES.zh
   const pick = (list) => list[Math.floor(Math.random() * list.length)]
@@ -252,11 +260,11 @@
 
   pet.addEventListener('pointermove', (event) => {
     if (drag === null) return
-    if (!drag.moved) {
-      const travelled = Math.abs(event.screenX - drag.x) + Math.abs(event.screenY - drag.y)
-      if (travelled < 4) return
-      drag.moved = true
-    }
+      if (!drag.moved) {
+        const travelled = Math.abs(event.screenX - drag.x) + Math.abs(event.screenY - drag.y)
+        if (travelled < 4) return
+        drag.moved = true
+      }
     window.desktopPet.dragMove()
   })
 
@@ -291,19 +299,78 @@
   // Menu: two items, and nothing else
   // ---------------------------------------------------------------------
 
+  function openAccountDaydream() {
+    closeMenu()
+    if (bubbleTimer !== 0) {
+      clearTimeout(bubbleTimer)
+      bubbleTimer = 0
+    }
+    bubble.hidden = true
+    if (pokeTimer !== 0) {
+      clearTimeout(pokeTimer)
+      pokeTimer = 0
+    }
+    figure.classList.remove('is-poked')
+    window.desktopPet.ask('account')
+  }
+
+  // A click on Balance still asks for the real balance, after a short hold
+  // that lets a second click arrive. Two quick clicks in the same spot open
+  // the local daydream instead; without the hold the first click would close
+  // the menu and the second one could never reach the row.
+  function clickBalance(event) {
+    const now = Date.now()
+    const x = Number.isFinite(event.clientX) ? event.clientX : 0
+    const y = Number.isFinite(event.clientY) ? event.clientY : 0
+    const previous = menuBalancePress
+    const isSecond = previous !== null &&
+      now - previous.time >= 0 &&
+      now - previous.time <= EGG_CLICK_WINDOW_MS &&
+      Math.hypot(x - previous.x, y - previous.y) <= EGG_CLICK_SLOP_PX
+    if (menuBalanceTimer !== 0) {
+      clearTimeout(menuBalanceTimer)
+      menuBalanceTimer = 0
+    }
+    if (isSecond) {
+      menuBalancePress = null
+      openAccountDaydream()
+      return
+    }
+    if (state.accountEgg !== true) {
+      menuBalancePress = null
+      closeMenu()
+      checkBalance()
+      return
+    }
+    menuBalancePress = { time: now, x, y }
+    menuBalanceTimer = setTimeout(() => {
+      menuBalanceTimer = 0
+      menuBalancePress = null
+      closeMenu()
+      checkBalance()
+    }, EGG_CLICK_WINDOW_MS)
+  }
+
   function openMenu(x, y) {
     closeMenu()
     const table = lines()
     menu.textContent = ''
-    for (const item of [
-      { label: table.ui.chatter, run: sayIdle },
-      { label: table.ui.balance, run: checkBalance },
-    ]) {
+    const items = []
+    if (state.menuChatter) items.push({ label: table.ui.chatter, run: sayIdle })
+    if (state.menuBalance) items.push({ label: table.ui.balance, run: checkBalance, egg: true })
+    // Both entries switched off means no empty glass at the cursor.
+    if (items.length === 0) return
+    for (const item of items) {
       const row = document.createElement('div')
       row.className = 'item'
       row.textContent = item.label
+      if (item.egg && state.accountEgg === true) row.title = table.ui.balanceEgg
       row.addEventListener('pointerdown', (event) => event.stopPropagation())
-      row.addEventListener('click', () => {
+      row.addEventListener('click', (event) => {
+        if (item.egg) {
+          clickBalance(event)
+          return
+        }
         closeMenu()
         item.run()
       })
@@ -320,6 +387,11 @@
   }
 
   function closeMenu() {
+    if (menuBalanceTimer !== 0) {
+      clearTimeout(menuBalanceTimer)
+      menuBalanceTimer = 0
+    }
+    menuBalancePress = null
     if (!menuOpen && menu.hidden) return
     menuOpen = false
     menu.hidden = true
@@ -423,6 +495,13 @@
     state.lang = remote.lang === 'en' ? 'en' : 'zh'
     state.name = typeof remote.name === 'string' ? remote.name : ''
     pet.title = state.name
+    state.accountEgg = remote.accountEgg === true
+    const menuWasChatter = state.menuChatter
+    const menuWasBalance = state.menuBalance
+    state.menuChatter = remote.menuChatter !== false
+    state.menuBalance = remote.menuBalance !== false
+    // A toggle in Settings applies to a menu already sitting on screen too.
+    if (menuOpen && (menuWasChatter !== state.menuChatter || menuWasBalance !== state.menuBalance)) closeMenu()
     if (typeof remote.skin === 'string' && remote.skin !== state.skin) applySkin(remote.skin)
     if (Number.isFinite(remote.glass)) applyGlass(remote.glass)
     const mode = remote.mode === 'thinking' || remote.mode === 'working' ? remote.mode : 'idle'
