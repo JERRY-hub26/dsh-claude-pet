@@ -1,0 +1,64 @@
+name: Publish GitHub Package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: github-packages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@jerry-hub26'
+
+      - name: Test
+        run: npm test
+
+      - name: Prepare scoped package for GitHub Packages
+        run: node scripts/prepare-github-packages.mjs
+
+      - name: Check transformed package
+        run: |
+          node --check lib/client.js
+          npm pack --dry-run
+          node -e "
+            const fs = require('node:fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const patch = fs.readFileSync('cordis.patch.yml', 'utf8');
+            const client = fs.readFileSync('lib/client.js', 'utf8');
+            const name = '@jerry-hub26/dsh-claude-pet';
+            if (pkg.name !== name) throw new Error('package.json name was not rewritten');
+            if (!patch.includes(\"name: '\" + name + \"'\")) throw new Error('cordis.patch.yml name was not rewritten');
+            if (!client.includes(\"id: '\" + name + \"',\")) throw new Error('ModuleLoader id was not rewritten');
+            console.log('Verified ' + name + '@' + pkg.version);
+          "
+
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          REGISTRY="https://npm.pkg.github.com"
+          if npm view "${NAME}@${VERSION}" version --registry="${REGISTRY}" >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already published; skipping."
+          else
+            npm publish --registry="${REGISTRY}" --access public
+          fi
+          echo "### ${NAME}@${VERSION}" >> "$GITHUB_STEP_SUMMARY"
+          npm view "${NAME}@${VERSION}" version dist.tarball dist.integrity --registry="${REGISTRY}"

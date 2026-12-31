@@ -106,7 +106,26 @@ curl -X PUT "https://registry.npmmirror.com/dsh-claude-pet/sync?sync_upstream=tr
 
 等十几秒再装一次即可。急着用就改用方式二（git 安装），它不经过 npm 镜像。
 
-### 方式四：手动改配置文件（以上都不行时）
+### 方式四：GitHub Packages（备选，需 GitHub token）
+
+每次发布，GitHub Actions 会把同一个版本同步到 GitHub Packages，包名是 `@jerry-hub26/dsh-claude-pet`。它不是另一个版本，安装体验也不如上面的 npmjs 渠道，只适合已经使用 GitHub Packages 的人。
+
+先在 GitHub 创建一个带 `read:packages` 权限的 classic token，再在本机的 `%USERPROFILE%\.npmrc`（macOS / Linux 是 `~/.npmrc`）里加两行：
+
+```ini
+@jerry-hub26:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+```
+
+把 token 放进环境变量 `NPM_TOKEN`，然后安装并重启 DSH：
+
+```bash
+dsh plugin add @jerry-hub26/dsh-claude-pet
+```
+
+GitHub 的 npm registry 即使对公开包也要求带 token 读取。这里的 token 只给包管理器用，和插件自身的余额查询无关。
+
+### 方式五：手动改配置文件（以上都不行时）
 
 ```bash
 git clone https://github.com/JERRY-hub26/dsh-claude-pet.git

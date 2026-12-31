@@ -70,7 +70,15 @@ node "C:/Users/yujkn/AppData/Local/Programs/nodejs/node_modules/npm/bin/npm-cli.
 - 发布后 npm 会先挂一个 `0.0.0-stage` 占位版本，几十秒后才出现真版本，属正常
 - 发完把 token 文件删掉，并提醒去 npmjs 上 Revoke
 
-## 6. 同步国内镜像（最容易漏）
+## 6. GitHub Packages（自动）
+
+工作流 `.github/workflows/publish-github-packages.yml` 会在两种情况下运行：GitHub Release 发布时自动触发，或在 Actions 页面手动 `workflow_dispatch`。
+
+它不改主分支里的包名，也不碰 npmjs。runner 上用 `scripts/prepare-github-packages.mjs` 临时生成一个带作用域的副本 `@jerry-hub26/dsh-claude-pet`：改写 `package.json` 的 `name` 与 `publishConfig`、`cordis.patch.yml` 的 bundle 名，以及 `lib/client.js` 的 ModuleLoader id。认证使用 Actions 自带的 `GITHUB_TOKEN`（需要工作流里的 `packages: write`），不需要把 PAT 放进 Secrets。
+
+发布后在同一次运行的日志末尾核对版本、tarball 地址和 integrity。npmjs 的包名、安装命令、镜像同步都保持原样；两个 registry 的版本应相同。若同一个版本已经传过，工作流会跳过重复发布。
+
+## 7. 同步国内镜像（最容易漏）
 
 ```bash
 curl -X PUT "https://registry.npmmirror.com/dsh-claude-pet/sync?sync_upstream=true"
@@ -78,7 +86,7 @@ curl -X PUT "https://registry.npmmirror.com/dsh-claude-pet/sync?sync_upstream=tr
 
 不同步的后果：国内插件管理器默认只读 npmmirror，用户装新版会报 `ERR_PNPM_PACKAGE_NOT_FOUND`。
 
-## 7. 验证
+## 8. 验证
 
 ```bash
 # npm 与镜像的版本、范围、shasum 是否一致
@@ -90,7 +98,7 @@ node -e "Promise.all([fetch('https://registry.npmjs.org/dsh-claude-pet/latest').
 
 三处必须一致：GitHub `package.json` 的 version、latest Release 的 tag、npm latest 的 version。
 
-## 8. 市场目录（不用手动操作）
+## 9. 市场目录（不用手动操作）
 
 插件市场读的是 npm 包 `dsh-plugin-catalog`，每天 **02:23 UTC（北京 10:23）** 重建一次。新版本号、描述、截图会在下一次重建后出现在市场里，最多滞后一天。
 
